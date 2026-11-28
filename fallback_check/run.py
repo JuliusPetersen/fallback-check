@@ -125,7 +125,7 @@ def apply_audit(details, audit):
             d[side]["verdict"] = strict(d[side]["attempts"])
 
 
-def run_agent(runner, agent, primary, fallback, repeats, workers):
+def run_agent(runner, agent, primary, fallback, repeats, workers, rerun="all"):
     cases = agent["cases"]
     jobs = [(c, m, 0) for c in cases for m in (primary, fallback)]
     results = {c["id"]: {primary: [], fallback: []} for c in cases}
@@ -140,16 +140,22 @@ def run_agent(runner, agent, primary, fallback, repeats, workers):
                 results[cid][model].append(att)
 
     execute(jobs)
-    # Re-run only where the first pass disagrees or is unsure. Agreeing cases are rarely
-    # flipped by a re-run, and this keeps a test set cheap enough to run on every release.
+    # rerun="all" (default) runs every case 1 + repeats times on both models. The first
+    # version re-ran only cases where the first answers disagreed. That cannot see a
+    # fallback that is wrong one time in three on a case whose first answer happened to be
+    # right, which is exactly the error the tool exists to catch (independent review, 28 Nov).
+    # rerun="disagreements" keeps the cheap mode for quick checks.
     for rep in range(1, repeats + 1):
-        shaky = [c for c in cases
-                 if strict(results[c["id"]][primary]) != strict(results[c["id"]][fallback])
-                 or "unsure" in (strict(results[c["id"]][primary]), strict(results[c["id"]][fallback]))
-                 or len(results[c["id"]][primary]) > 1]
-        if not shaky:
+        if rerun == "all":
+            batch = cases
+        else:
+            batch = [c for c in cases
+                     if strict(results[c["id"]][primary]) != strict(results[c["id"]][fallback])
+                     or "unsure" in (strict(results[c["id"]][primary]), strict(results[c["id"]][fallback]))
+                     or len(results[c["id"]][primary]) > 1]
+        if not batch:
             break
-        execute([(c, m, rep) for c in shaky for m in (primary, fallback)])
+        execute([(c, m, rep) for c in batch for m in (primary, fallback)])
 
     details = []
     for c in cases:
@@ -194,7 +200,9 @@ def main(argv=None):
     ap.add_argument("--fallback", required=True)
     ap.add_argument("--judge", required=True)
     ap.add_argument("--tolerance", type=float, default=0.10)
-    ap.add_argument("--repeats", type=int, default=2, help="extra runs for disagreeing or unsure cases")
+    ap.add_argument("--repeats", type=int, default=2, help="extra runs per case on both models")
+    ap.add_argument("--rerun", choices=["all", "disagreements"], default="all",
+                    help="repeat every case (default) or only cases where the first answers disagree (cheap, misses rare errors)")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--neuron-budget", type=float, default=0, help="stop local Workers AI runs after this many neurons")
     ap.add_argument("--prices", default=None, help="JSON {model: [input, output] per 1M tokens, '_currency': 'EUR'}")
@@ -224,14 +232,14 @@ def main(argv=None):
 
     runner = Runner(backend, completion, args.judge)
     report = {"created": time.strftime("%Y-%m-%d %H:%M"), "primary": primary, "fallback": args.fallback,
-              "judge": args.judge, "tolerance": args.tolerance, "repeats": args.repeats,
+              "judge": args.judge, "tolerance": args.tolerance, "repeats": args.repeats, "rerun": args.rerun,
               "backend": args.backend, "base_url": args.base_url, "currency": prices.get("_currency"),
               "agents": []}
     for folder in args.agents:
         agent = load_agent(folder)
         t0 = time.time()
         try:
-            details = run_agent(runner, agent, primary, args.fallback, args.repeats, args.workers)
+            details = run_agent(runner, agent, primary, args.fallback, args.repeats, args.workers, args.rerun)
         except BackendError as e:
             raise SystemExit(f"{agent['slug']}: {e}")
         audit = load_audit(folder)

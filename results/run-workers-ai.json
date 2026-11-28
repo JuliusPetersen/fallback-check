@@ -1,10 +1,11 @@
 {
- "created": "2026-11-28 20:16",
+ "created": "2026-11-28 20:23",
  "primary": "gpt-oss-120b",
  "fallback": "gpt-oss-20b",
  "judge": "llama-3.3-70b",
  "tolerance": 0.1,
  "repeats": 2,
+ "rerun": "disagreements",
  "backend": "completion",
  "base_url": "http://127.0.0.1:8823/v1",
  "currency": "USD",
@@ -2886,5 +2887,6 @@
    },
    "seconds": 0.0
   }
- ]
+ ],
+ "neurons_used": 0.0
 }

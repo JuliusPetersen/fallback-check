@@ -149,7 +149,8 @@ class RunTests(unittest.TestCase):
              "expected_tools": "", "critical": False},
             {"id": "b", "prompt": "case b", "reference_answer": "r", "must_contain": "", "must_not_contain": "",
              "expected_tools": "", "critical": False}]}
-        details = run_agent(Runner(fake, fake, "judge"), agent, "big", "small", repeats=2, workers=1)
+        details = run_agent(Runner(fake, fake, "judge"), agent, "big", "small", repeats=2, workers=1,
+                            rerun="disagreements")
         prs = to_pairs(details)
         # One wrong answer in three runs is a break: a user only ever sees one answer.
         self.assertEqual([p["fallback"] for p in prs], ["pass", "fail"])
@@ -202,3 +203,19 @@ class HopelessUnclearTests(unittest.TestCase):
         d = decide(pairs("PF " + "PP " * 11))
         self.assertEqual(d["verdict"], UNCLEAR)
         self.assertEqual(d["cases_needed"], 42)
+
+
+class RerunAllTests(unittest.TestCase):
+    def test_default_repeats_every_case_and_catches_a_late_error(self):
+        class LateError(FakeBackend):
+            def complete(self, model, system, user, temperature=0.3, repeat=0, max_tokens=1200):
+                if model == "small" and "case a" in user and repeat == 2:
+                    return Reply("WRONG", 10, 5)
+                return super().complete(model, system, user, temperature, repeat, max_tokens)
+        fake = LateError()
+        agent = {"system": "", "cases": [
+            {"id": "a", "prompt": "case a", "reference_answer": "r", "must_contain": "", "must_not_contain": "",
+             "expected_tools": "", "critical": False}]}
+        d = run_agent(Runner(fake, fake, "judge"), agent, "big", "small", repeats=2, workers=1)
+        self.assertEqual(len(d[0]["fallback"]["attempts"]), 3)
+        self.assertEqual(to_pairs(d)[0]["fallback"], "fail")

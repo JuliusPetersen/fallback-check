@@ -13,6 +13,12 @@ VERDICT = {
     "unclear": ("Not enough evidence", "The cases so far cannot tell. Add cases before trusting the fallback."),
 }
 
+RERUN = {
+    "all": "Every case ran {n} more times on both models.",
+    "disagreements": ("Only cases where the first answers disagreed ran {n} more times. This cheap mode can miss a "
+                      "fallback that is wrong one time in three; the default now repeats every case."),
+}
+
 CSS = """
 :root{--paper:#eef1f3;--sheet:#ffffff;--ink:#1b2733;--muted:#566472;--rule:#c9d1d8;
 --block:#b4232f;--switch:#1f7a4d;--unclear:#8a5f00;--pass:#2f8a5b;--fail:#c4313d;--unsure:#a7b1ba;--link:#1f4f99}
@@ -173,7 +179,7 @@ def render(run, standin_note=None):
 <h1>Which agents should stop instead of falling back?</h1>
 <p class="lede">When a Langdock user hits a usage limit, each agent either answers with a cheaper fallback model or stops. This run replays each agent's own test cases on both models and recommends one of the two for every agent.</p>
 <p class="run">Agent model <b>{e(run['primary'])}</b>, fallback <b>{e(run['fallback'])}</b>, judge <b>{e(run['judge'])}</b>.
-Tolerance: at most {run['tolerance']:.0%} of cases may break. Disagreeing cases re-run {run['repeats']} more times on both models. Run of {e(run['created'])}.</p>
+Tolerance: at most {run['tolerance']:.0%} of cases may break. {e(RERUN.get(run.get('rerun', 'disagreements')).format(n=run['repeats']))} Run of {e(run['created'])}.</p>
 {standin}
 <table><thead><tr><th>Agent</th><th>Recommendation</th><th>Breaks on fallback</th><th>Correct on agent model</th><th>Correct on fallback</th></tr></thead>
 <tbody>{''.join(summary)}</tbody></table>
@@ -182,7 +188,7 @@ Tolerance: at most {run['tolerance']:.0%} of cases may break. Disagreeing cases 
 <h2>How the recommendation is made</h2>
 <p>A case breaks when every answer on the agent's model is correct and at least one answer on the fallback is wrong. One wrong answer counts because a user only ever sees one. A better fallback answer on another case does not cancel a break.</p>
 <p>Block usage if a case marked critical breaks, or if even the optimistic 90% bound of the break rate is above the tolerance. Switch model if the pessimistic bound is within it. Otherwise there is not enough evidence yet: with 0 breaks in 12 cases the bound is still 18%, so 12 clean cases cannot prove a 10% tolerance.</p>
-<p>Checks follow Langdock's Agent Evals: keyword check (case-insensitive substring), AI judge against the owner's reference answer, tool check. The owner reads the few answers where the models disagree and confirms or corrects the judge; corrections are shown on each answer.</p>
+<p>Checks follow Langdock's Agent Evals: keyword check (case-insensitive substring), AI judge against the owner's reference answer, tool check. The owner reads the answers where the models disagree and confirms or corrects the judge. Corrections are shown on each answer. The rule used in this review: an answer is wrong if its outcome, a number, a date or the cited paragraph is wrong, or if its advice would achieve the opposite. A wrong sub-paragraph (Abs. 1 instead of Abs. 2) with the right paragraph and outcome counts as correct.</p>
 <p>Source and method: <a href="https://github.com/JuliusPetersen/fallback-check">github.com/JuliusPetersen/fallback-check</a>.
 Built by Julius Petersen, MSc student at Nova SBE, Lisbon (<a href="https://www.linkedin.com/in/julius-petersen-is">LinkedIn</a>).
 Independent project, not made with or endorsed by Langdock.</p>

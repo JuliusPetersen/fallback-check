@@ -9,8 +9,8 @@ Report of the stand-in run: `public/index.html` (link added once published).
 1. Reads an agent's test set in the CSV format of Langdock's Agent Evals (`prompt`, `must_contain`, `must_not_contain`, `reference_answer`, `expected_tools`). Optional extra columns are `id`, `critical` and `source`.
 2. Runs every case on the agent's model and on the fallback model.
 3. Grades each answer like Agent Evals does, with a keyword check, an AI judge against the owner's reference answer and a tool check.
-4. Re-runs only the cases where the two models disagree, two more times on both models.
-5. Lists the few disagreeing answers for the owner to read and confirm. Corrections go into `audit.csv` and are shown on the page.
+4. Repeats every case two more times on both models, because the same model can answer the same question differently.
+5. Lists the disagreeing answers for the owner to read and confirm. Corrections go into `audit.csv` and are shown on the page.
 6. Recommends Block usage, Switch model or "not enough evidence, add N cases" for each agent, with the cost per 1,000 answers on both models.
 
 ## The decision rule
@@ -21,11 +21,11 @@ The tool blocks when a case marked critical breaks, or when even the optimistic 
 
 ## Result of the stand-in run (28 Nov 2026)
 
-Three agents with 12 cases each. gpt-oss-120b plays the agent's model and gpt-oss-20b the fallback, on Cloudflare Workers AI. Llama 3.3 70B is the judge, from a different model family.
+Three agents with 12 cases each. gpt-oss-120b plays the agent's model and gpt-oss-20b the fallback, on Cloudflare Workers AI. Their cost gap is about 1.8x, much smaller than the 20x between GPT-6.2 Sol and GPT-6 Luna. Llama 3.3 70B is the judge, from a different model family. This run re-ran only disagreeing cases (see below).
 
 | Agent | Test data | Recommendation |
 |---|---|---|
-| Urlaub und Arbeitszeit | Questions on the Bundesurlaubsgesetz and Arbeitszeitgesetz, answers from the official text | Block usage. The fallback cited § 4 instead of § 7 for paying out leave and invented a year, each in one of three runs. |
+| Urlaub und Arbeitszeit | Questions on the Bundesurlaubsgesetz and Arbeitszeitgesetz, answers from the official text | Block usage. On two different questions the fallback was wrong in one of three runs. It cited § 4 instead of § 7 for paying out leave, and it invented a year. Two breaks in 12 is more than any test set of up to 50 cases could clear for a 10% tolerance. |
 | Hilfe zu Nutzungslimits | Real user questions about Langdock's limits from Trustpilot, G2 and partner blogs | Block usage. In two of three runs the fallback gave admins wrong advice. Once it told them to switch off Extra Usage to keep the agent on its model, which does the opposite. |
 | Vertragsverlängerung prüfen | 12 contracts from CUAD with expert labels for renewal term, notice period and governing law | Not enough evidence. No breaks, but 12 cases cannot show it. The 25-case set is ready in `agents/contract-renewal-25`. |
 
@@ -35,8 +35,9 @@ This is a method demo, not a measurement of GPT-6 Luna. The tool talks to any Op
 
 - **A correct answer failed the keyword check.** The model wrote "§ 3" with a narrow no-break space (U+202F), so a plain substring match missed it. Both sides are now normalised.
 - **The keyword check punished the stronger model.** It wrote "Kalifornien" and "zehn Stunden" where the test expected "California" and "10". The first run showed the fallback as better on four cases for that reason alone. Keywords now accept alternatives (`California|Kalifornien`).
-- **The judge was wrong more often than the fallback.** Of 9 fallback answers the judge failed on disagreeing cases, I found 5 were correct when I read them. The judge cannot see the agent's knowledge and treated true extra details as invented. I rewrote the judge prompt and added the owner review step, because the decision rests on a few cases and a person can read those in minutes.
+- **The judge was wrong more often than the fallback.** In the final run the judge failed 9 fallback answers on cases where the models disagreed. When I read them, 5 were correct. It cannot see the agent's knowledge, so it marks true extra details as wrong. Rewriting its prompt to fail only contradictions did not fix that. What fixed it is a review step where the owner reads the disagreeing answers, a few minutes of reading. My rule in that review: an answer is wrong if its outcome, a number, a date or the cited paragraph is wrong, or if its advice does the opposite. A wrong sub-paragraph with the right paragraph and outcome passes.
 - **Majority voting would have hidden real errors.** The first version took the majority of three runs per case. After my review, two leave questions had exactly one wrong fallback answer in three runs, an invented year and a wrong paragraph. A vote passes both, but the employee who gets that answer is misled. The rule now counts any wrong answer.
+- **Re-running only disagreements missed rare errors.** An independent review of this project pointed out that the run above repeated only the cases where the first two answers disagreed. A fallback that is wrong one time in three can still give a right first answer, and then it never gets a second look. hr-02 was only caught because the judge wrongly failed its first answer. The default now repeats every case three times on both models. The run on this page used the old, cheaper mode and has not been repeated yet, so its numbers can only go up.
 
 ## What is not validated yet
 

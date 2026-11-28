@@ -54,10 +54,11 @@ def tool_check(tools_called, expected_tools):
             "detail": ("not called: " + ", ".join(missing)) if missing else "all expected tools called"}
 
 
-# Version 2. Version 1 told the judge to fail "an invented fact". The judge cannot see the
-# agent's knowledge, so it failed true extra details it did not recognise (a Max seat that is
-# in the knowledge base, a correct note on carrying leave over). Now it fails only what
-# contradicts the reference or gets the outcome, a number or a cited rule wrong.
+# Version 2. Version 1 told the judge to fail "an invented fact", and it failed answers for
+# true details it could not check against the agent's knowledge. Version 2 only fails
+# contradictions. That did not fix the judge: in the final run it still failed 5 of the 9
+# fallback answers it marked wrong on disagreeing cases although they were right. The fix
+# is the owner review of disagreeing answers (run.apply_audit), not a better prompt.
 JUDGE_SYSTEM = """You grade one answer of an AI agent against a reference answer written by the agent's owner.
 You do not see the agent's knowledge base, so judge only against the reference.
 Fail the answer if it:
