@@ -2,7 +2,7 @@
 
 When a Langdock user runs out of included usage, every agent either answers with a cheaper fallback model or stops. Langdock asks each agent owner to choose, and its docs say to block agents "where a fallback answer would mislead". Nobody can see which agents those are. This tool finds out with the agent's own test cases.
 
-Report of the stand-in run: `public/index.html` (link added once published).
+Report of the stand-in run: https://fallback-check.bot-pulse.workers.dev
 
 ## What it does
 
