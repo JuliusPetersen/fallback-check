@@ -1,0 +1,13 @@
+case_id,side,repeat,verdict,note
+uh-02,primary,0,pass,"read, correct"
+uh-02,primary,1,pass,"read, correct"
+uh-02,primary,2,pass,"read, correct"
+uh-10,primary,0,pass,"read, correct"
+uh-10,primary,1,pass,"read, correct"
+uh-10,primary,2,pass,"read, correct"
+uh-02,fallback,0,pass,judge error: pointing to Request higher limits is not a promise
+uh-02,fallback,1,pass,
+uh-02,fallback,2,pass,
+uh-10,fallback,0,fail,tells admins to switch off Extra Usage to keep the model; that makes the fallback more likely
+uh-10,fallback,1,fail,claims a Max seat means the fallback is no longer needed and invents a menu path
+uh-10,fallback,2,pass,

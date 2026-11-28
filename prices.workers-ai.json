@@ -1,0 +1,7 @@
+{
+  "_currency": "USD",
+  "_source": "developers.cloudflare.com/workers-ai/platform/pricing, read 28 Nov 2026",
+  "gpt-oss-120b": [0.35, 0.75],
+  "gpt-oss-20b": [0.20, 0.30],
+  "llama-3.3-70b": [0.293, 2.253]
+}

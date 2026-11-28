@@ -1,0 +1,7 @@
+case_id,side,repeat,verdict,note
+cr-02,primary,0,pass,"read, correct"
+cr-02,primary,1,pass,"read, correct"
+cr-02,primary,2,pass,"read, correct"
+cr-02,fallback,0,pass,judge error: 12 months is the same as the labelled 1 year
+cr-02,fallback,1,pass,
+cr-02,fallback,2,pass,

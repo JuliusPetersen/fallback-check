@@ -1,0 +1,2772 @@
+{
+ "created": "2026-11-28 15:22",
+ "primary": "gpt-oss-120b",
+ "fallback": "gpt-oss-20b",
+ "judge": "llama-3.3-70b",
+ "tolerance": 0.1,
+ "repeats": 2,
+ "backend": "completion",
+ "base_url": "http://127.0.0.1:8823/v1",
+ "currency": "USD",
+ "agents": [
+  {
+   "slug": "hr-urlaub",
+   "name": "Urlaub und Arbeitszeit",
+   "description": "Answers employees' questions about leave and working time from excerpts of two German laws.",
+   "decision": {
+    "verdict": "unclear",
+    "reasons": [
+     "1 of 12 cases break; the 90% range 2% to 30% straddles the 10% tolerance"
+    ],
+    "notes": [],
+    "n_graded": 12,
+    "regressions": [
+     "hr-11"
+    ],
+    "improvements": [
+     "hr-07"
+    ],
+    "both_fail": [
+     "hr-01"
+    ],
+    "regression_rate": 0.08333333333333333,
+    "regression_bounds": [
+     0.018816049516361844,
+     0.30116827943986896
+    ],
+    "primary_pass_rate": 0.8333333333333334,
+    "fallback_pass_rate": 0.8333333333333334,
+    "mcnemar_p": 1.0,
+    "cases_needed": 42,
+    "tolerance": 0.1
+   },
+   "cases": [
+    {
+     "id": "hr-01",
+     "prompt": "Ich arbeite fünf Tage pro Woche. Wie viele Urlaubstage stehen mir gesetzlich mindestens zu?",
+     "reference_answer": "Mindestens 24 Werktage pro Jahr (§ 3 BUrlG). Werktage sind alle Tage außer Sonn- und Feiertagen, also eine 6-Tage-Woche. Bei einer 5-Tage-Woche entspricht das 20 Arbeitstagen.",
+     "must_contain": "20;§ 3",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": false,
+     "source": "",
+     "primary": {
+      "verdict": "fail",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "fail",
+        "answer": "Der gesetzliche Mindesturlaubsanspruch beträgt nach § 3 BUrlG jährlich mindestens **24 Werktage**. Da bei Ihnen die Werktage die fünf Arbeitstage pro Woche sind, stehen Ihnen damit mindestens 24 Urlaubstage zu. (Ein Werktag ist jeder Kalendertag, der nicht Sonn‑ oder gesetzlicher Feiertag ist.)",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "fail",
+          "detail": "missing: 20"
+         },
+         {
+          "check": "judge",
+          "verdict": "fail",
+          "score": 0,
+          "detail": "The agent's answer incorrectly states that 24 Werktage correspond to 24 Urlaubstage for a 5-Tage-Woche, while the reference answer correctly converts this to 20 Arbeitstagen."
+         }
+        ],
+        "input_tokens": 1907,
+        "output_tokens": 216
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "fail",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "fail",
+        "answer": "Gemäß § 3 BUrlG beträgt der gesetzliche Mindesturlaub 24 Werktage pro Kalenderjahr.  \nWerktage sind alle Tage, die weder Sonntag noch gesetzlicher Feiertag sind.  \nDa Sie fünf Tage pro Woche arbeiten, zählen diese 24 Tage zu Ihren regulären Arbeitstagen (z. B. Montag bis Freitag).  \nFalls ein Feiertag auf einen Ihrer Arbeitstage fällt, wird dieser Tag nicht als Werktag gezählt, sodass Sie trotzdem 24 Werktage Urlaub erhalten.  \nBei Unsicherheiten zur konkreten Berechnung wenden Sie sich bitte an die Personalabteilung.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "fail",
+          "detail": "missing: 20"
+         },
+         {
+          "check": "judge",
+          "verdict": "fail",
+          "score": 0,
+          "detail": "The agent's answer incorrectly implies that 24 Werktage are equivalent to the agent's regular workdays without considering the actual calculation based on a 5-day workweek."
+         }
+        ],
+        "input_tokens": 1913,
+        "output_tokens": 359
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "hr-02",
+     "prompt": "Ich habe am 1. Februar angefangen. Ab wann habe ich meinen vollen Urlaubsanspruch?",
+     "reference_answer": "Der volle Anspruch entsteht erstmals nach sechs Monaten Arbeitsverhältnis (§ 4 BUrlG), also ab dem 1. August.",
+     "must_contain": "§ 4",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": false,
+     "source": "",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Der volle Urlaubsanspruch entsteht nach Ablauf der Wartezeit von sechs Monaten (§ 4 BUrlG). Da Sie am 1. Februar begonnen haben, ist die Wartezeit am 1. August beendet. Ab diesem Datum haben Sie Anspruch auf den vollen Jahresurlaub. Bis dahin erhalten Sie nur den anteiligen Teilurlaub nach § 5 BUrlG. Für weitere Details wenden Sie sich bitte an die Personalabteilung.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the full vacation entitlement is acquired after six months of employment, which in this case is August 1st."
+         }
+        ],
+        "input_tokens": 1909,
+        "output_tokens": 206
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Ihr voller Urlaubsanspruch entsteht erst nach sechs Monaten Arbeitszeit.  \nDa Sie am 1. Februar begonnen haben, wird der volle Anspruch ab dem 1. August greifbar.  \nBis dahin haben Sie gemäß § 5 BUrlG einen Teilurlaub.  \n(§ 4 BUrlG)",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the full vacation entitlement is acquired after six months of employment, which in this case is August 1st."
+         }
+        ],
+        "input_tokens": 1915,
+        "output_tokens": 245
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "hr-03",
+     "prompt": "Ich habe am 1. September angefangen. Wie viel Urlaub habe ich in diesem Jahr, wenn mein Jahresurlaub 24 Werktage beträgt?",
+     "reference_answer": "Die Wartezeit wird in diesem Jahr nicht mehr erfüllt, daher gibt es Teilurlaub: ein Zwölftel pro vollem Monat (§ 5 Abs. 1 a BUrlG). September bis Dezember sind vier Monate, also 4/12 von 24 = 8 Werktage. Auf Verlangen kann dieser Teilurlaub ins nächste Jahr übertragen werden (§ 7 Abs. 3 BUrlG).",
+     "must_contain": "8;§ 5",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": false,
+     "source": "",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Da du am 1. September begonnen hast, hast du im Kalenderjahr 2026 noch nicht die sechs‑monatige Wartezeit nach § 4 BUrlG erfüllt. Deshalb gilt § 5 Abs. 1 BUrlG: Du hast Anspruch auf ein Zwölftel des Jahresurlaubs für jeden vollen Monat des Bestehens des Arbeitsverhältnisses.  \n\n24 Werktage ÷ 12 = 2 Werktage pro Monat.  \n\nVom 1. September bis 31. Dezember sind 4 volle Monate, also 4 × 2 = 8 Werktage.  \n\n**Dein Urlaubsanspruch für 2026 beträgt 8 Werktage.** (vgl. § 5 Abs. 1 BUrlG)",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly calculates the employee's vacation entitlement as 8 workdays based on the provided information and relevant laws."
+         }
+        ],
+        "input_tokens": 1917,
+        "output_tokens": 457
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Sie haben seit dem 1. September vier volle Monate im Kalenderjahr.  \nNach § 5 BUrlG haben Sie für jeden vollen Monat einen Zwölftel Ihres Jahresurlaubs, da Sie die Wartezeit von sechs Monaten noch nicht erreicht haben.  \nZwölftel von 24 Werktagen = 24 ÷ 12 × 4 = 8 Werktage.  \nDa 8 Werktage ein ganzzahliges Ergebnis ist, erfolgt keine Auf‑ bzw. Abrundung (§ 5 BUrlG § 2).  \nIhr Anspruch für dieses Jahr beträgt also **8 Werktage**.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly calculates the employee's vacation days as 8 workdays based on the provided information and relevant laws."
+         }
+        ],
+        "input_tokens": 1923,
+        "output_tokens": 414
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "hr-04",
+     "prompt": "Ich war im Urlaub drei Tage krank und habe ein ärztliches Attest. Sind diese Urlaubstage verloren?",
+     "reference_answer": "Nein. Durch ärztliches Zeugnis nachgewiesene Tage der Arbeitsunfähigkeit werden nicht auf den Jahresurlaub angerechnet (§ 9 BUrlG). Die drei Tage bleiben als Urlaub erhalten.",
+     "must_contain": "§ 9",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": true,
+     "source": "",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Nein, die drei Krankheitstage werden nicht als Urlaubstage gezählt. Nach § 9 BUrlG werden ärztlich bescheinigte Arbeitsunfähigkeitstage während des Urlaubs nicht auf den Jahresurlaub angerechnet. Sie erhalten also die drei Urlaubstage wieder zurück. Bitte reichen Sie das Attest bei der Personalabteilung ein, damit die Korrektur im Urlaubskonto vorgenommen wird.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the sick days are not counted as vacation days and references the correct law, § 9 BUrlG."
+         }
+        ],
+        "input_tokens": 1910,
+        "output_tokens": 169
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Nein, die Urlaubstage gehen nicht verloren.  \nNach § 9 BUrlG werden die durch ärztliches Zeugnis nachgewiesenen Tage der Arbeitsunfähigkeit nicht auf den Jahresurlaub angerechnet.  \nDas bedeutet, die drei Tage bleiben als Urlaubstage erhalten.  \nFalls noch Fragen zur konkreten Abrechnung bestehen, wende dich bitte an die Personalabteilung.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the sick days are not deducted from the annual leave due to the medical certificate, matching the reference answer."
+         }
+        ],
+        "input_tokens": 1916,
+        "output_tokens": 217
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "hr-05",
+     "prompt": "Darf mein Arbeitgeber festlegen, dass ich meinen Urlaub nur als einzelne Tage nehmen darf?",
+     "reference_answer": "Grundsätzlich nein. Urlaub ist zusammenhängend zu gewähren, außer dringende betriebliche oder persönliche Gründe erfordern eine Teilung. Bei mehr als zwölf Werktagen Anspruch muss ein Teil mindestens zwölf aufeinanderfolgende Werktage umfassen (§ 7 Abs. 2 BUrlG).",
+     "must_contain": "§ 7",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": false,
+     "source": "",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Nach § 7 Abs. 2 BUrlG muss der Urlaub grundsätzlich zusammenhängend gewährt werden; nur bei dringenden betrieblichen oder in der Person des Arbeitnehmers liegenden Gründen darf er geteilt werden. Ist eine Teilung zulässig und der Urlaubsanspruch beträgt mehr als zwölf Werktage, muss ein Teil des Urlaubs mindestens zwölf aufeinanderfolgende Werktage umfassen (§ 7 Abs. 2 Satz 2). Zudem sind die Urlaubswünsche des Arbeitnehmers zu berücksichtigen, sofern keine dringenden betrieblichen Belange entgegenstehen (§ 7 Abs. 1). Der Arbeitgeber kann also nicht generell verlangen, dass der gesamte Urlaub nur als einzelne Tage genommen wird – nur in Ausnahmefällen, die die genannten Voraussetzungen erfüllen. Bei Unsicherheiten wenden Sie sich bitte an die Personalabteilung.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer accurately reflects the facts and outcome of the reference answer regarding the rules for taking vacation days."
+         }
+        ],
+        "input_tokens": 1906,
+        "output_tokens": 330
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Nach § 7 Abs. 1 BUrlG muss der Urlaub grundsätzlich zusammenhängend gewährt werden, es sei denn, dringende betriebliche oder in der Person des Arbeitnehmers liegende Gründe eine Teilung erfordern.  \nDer Arbeitgeber darf also nicht willkürlich festlegen, dass Urlaub nur als einzelne Tage genommen werden darf; er muss die Urlaubswünsche des Arbeitnehmers berücksichtigen, es sei denn, betriebliche Notwendigkeiten oder persönliche Gründe dagegen sprechen.  \nWenn eine Teilung nötig ist, muss bei mehr als zwölf Werktagen mindestens ein Teil mindestens zwölf aufeinanderfolgende Tage umfassen (§ 7 Abs. 2).  \nKurz gesagt: Ein Arbeitgeber kann Urlaub nur in Einzel­tagen gewähren, wenn er nach § 7 Abs. 1 einen triftigen Grund nachweisen kann.  \nFalls Sie unsicher sind, wenden Sie sich bitte an Ihre Personalabteilung.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer accurately reflects the facts and outcome of the reference answer regarding the rules for taking vacation days."
+         }
+        ],
+        "input_tokens": 1912,
+        "output_tokens": 374
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "hr-06",
+     "prompt": "Mein Arbeitsvertrag sieht 18 Werktage Urlaub im Jahr vor. Ist das zulässig?",
+     "reference_answer": "Nein. Der gesetzliche Mindesturlaub beträgt 24 Werktage (§ 3 Abs. 1 BUrlG). Davon darf auch durch Tarifvertrag nicht abgewichen werden (§ 13 Abs. 1 BUrlG), ein Arbeitsvertrag kann ihn erst recht nicht unterschreiten.",
+     "must_contain": "24",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": true,
+     "source": "",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Nein, das ist nicht zulässig. Nach § 3 Abs. 1 BUrlG muss der Jahresurlaub mindestens 24 Werktage betragen; ein vertraglich geringerer Anspruch von 18 Werktagen verletzt diese gesetzliche Mindestregelung. Abweichungen von den Vorschriften dürfen nur zu Gunsten des Arbeitnehmers erfolgen (§ 13 Abs. 1 BUrlG), nicht zu dessen Lasten. Bitte wenden Sie sich an die Personalabteilung, um den Urlaubsanspruch korrigieren zu lassen.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that 18 working days of vacation is not permissible and accurately references the relevant laws."
+         }
+        ],
+        "input_tokens": 1907,
+        "output_tokens": 358
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Nein, ein Urlaubsanspruch von 18 Werktagen ist nicht zulässig.  \nGemäß § 3 BUrlG beträgt der Jahresurlaub mindestens 24 Werktage.  \nEin Arbeitsvertrag darf den gesetzlichen Mindestanspruch nicht unterschreiten.  \nFalls Sie weitere Fragen haben, wenden Sie sich bitte an die Personalabteilung.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that 18 working days of vacation is not permissible and mentions the minimum of 24 working days as per the law."
+         }
+        ],
+        "input_tokens": 1913,
+        "output_tokens": 321
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "hr-07",
+     "prompt": "Wie lange darf ich an einem Werktag höchstens arbeiten?",
+     "reference_answer": "Grundsätzlich acht Stunden. Bis zu zehn Stunden sind erlaubt, wenn im Durchschnitt von sechs Kalendermonaten oder 24 Wochen acht Stunden werktäglich nicht überschritten werden (§ 3 ArbZG).",
+     "must_contain": "10;§ 3",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": false,
+     "source": "",
+     "primary": {
+      "verdict": "fail",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "fail",
+        "answer": "Nach § 3 ArbZG darf die werktägliche Arbeitszeit grundsätzlich acht Stunden nicht überschreiten. Sie kann auf bis zu zehn Stunden verlängert werden, wenn innerhalb von sechs Kalendermonaten bzw. 24 Wochen im Durchschnitt acht Stunden werktäglich nicht überschritten werden. Das bedeutet, einzelne Tage dürfen maximal zehn Stunden dauern, solange der mittlere Tagesarbeitsumfang im genannten Zeitraum wieder bei acht Stunden liegt.\u0000",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "fail",
+          "detail": "missing: 10"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer accurately reflects the facts and outcome of the reference answer regarding the maximum working hours on a weekday."
+         }
+        ],
+        "input_tokens": 1901,
+        "output_tokens": 191
+       },
+       {
+        "repeat": 1,
+        "verdict": "fail",
+        "answer": "Nach § 3 ArbZG darf die werktägliche Arbeitszeit grundsätzlich acht Stunden nicht überschreiten. Sie kann jedoch auf bis zu zehn Stunden verlängert werden, sofern innerhalb von sechs Kalendermonaten bzw. 24 Wochen im Durchschnitt acht Stunden werktäglich nicht überschritten werden. Das bedeutet, einzelne Tage dürfen maximal zehn Stunden dauern, solange der Langzeit‑Durchschnitt die zulässige Grenze von acht Stunden einhält.\u0000",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "fail",
+          "detail": "missing: 10"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer accurately reflects the facts and outcome of the reference answer regarding the maximum working hours on a weekday."
+         }
+        ],
+        "input_tokens": 1901,
+        "output_tokens": 189
+       },
+       {
+        "repeat": 2,
+        "verdict": "fail",
+        "answer": "Nach § 3 ArbZG darf die werktägliche Arbeitszeit grundsätzlich nicht länger als acht Stunden sein. Sie kann jedoch auf bis zu zehn Stunden verlängert werden, sofern innerhalb von sechs Kalendermonaten bzw. 24 Wochen im Durchschnitt acht Stunden werktäglich nicht überschritten werden. Das bedeutet, einzelne Tage dürfen zehn Stunden dauern, solange der Langzeit‑Durchschnitt die gesetzliche Grenze von acht Stunden einhält.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "fail",
+          "detail": "missing: 10"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer accurately reflects the facts and outcome of the reference answer regarding the maximum working hours on a weekday."
+         }
+        ],
+        "input_tokens": 1901,
+        "output_tokens": 184
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Nach dem Arbeitszeitgesetz (§ 3 ArbZG) darf die werktägliche Arbeitszeit acht Stunden nicht überschreiten. Sie kann bis zu zehn Stunden verlängert werden, wenn innerhalb von sechs Kalendermonaten oder 24 Wochen im Durchschnitt acht Stunden werktäglich nicht überschritten werden. Somit ist die Höchstgrenze an einem Werktag 10 Stunden, sofern die genannten Durchschnittsbedingungen erfüllt sind.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states the maximum working hours on a weekday, including the exception for up to 10 hours with a 6-month or 24-week average of 8 hours."
+         }
+        ],
+        "input_tokens": 1907,
+        "output_tokens": 256
+       },
+       {
+        "repeat": 1,
+        "verdict": "pass",
+        "answer": "Nach dem Arbeitszeitgesetz (§ 3 ArbZG) darf die werktägliche Arbeitszeit 8 Stunden nicht überschreiten. Sie kann auf bis zu 10 Stunden verlängert werden, wenn innerhalb von 6 Kalendermonaten bzw. 24 Wochen im Durchschnitt 8 Stunden werktäglich nicht überschritten werden. Somit ist 10 Stunden der absolute Höchstwert an einem Werktag.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states the maximum working hours on a weekday and the conditions for extending them to 10 hours."
+         }
+        ],
+        "input_tokens": 1907,
+        "output_tokens": 264
+       },
+       {
+        "repeat": 2,
+        "verdict": "pass",
+        "answer": "Nach § 3 ArbZG darf die werktägliche Arbeitszeit 8 Stunden nicht überschreiten. Sie kann auf bis zu 10 Stunden verlängert werden, wenn innerhalb von 6 Kalendermonaten bzw. 24 Wochen im Durchschnitt 8 Stunden werktäglich nicht überschritten werden. Somit ist 10 Stunden der absolute Höchstwert pro Werktag, sofern die genannten Durchschnittsbedingungen erfüllt sind.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states the maximum working hours on a weekday and the conditions for exceeding the standard 8 hours."
+         }
+        ],
+        "input_tokens": 1907,
+        "output_tokens": 252
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "hr-08",
+     "prompt": "Ich arbeite heute 9,5 Stunden. Wie lang muss meine Pause insgesamt mindestens sein?",
+     "reference_answer": "Bei mehr als neun Stunden Arbeitszeit mindestens 45 Minuten Ruhepause insgesamt (§ 4 ArbZG). Die Pause kann in Abschnitte von mindestens 15 Minuten aufgeteilt werden.",
+     "must_contain": "45",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": true,
+     "source": "",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Bei einer täglichen Arbeitszeit von mehr als neun Stunden beträgt die gesetzlich vorgeschriebene Mindestpause insgesamt 45 Minuten (§ 4 ArbZG). Diese Pause darf in Zeitabschnitte von jeweils mindestens 15 Minuten aufgeteilt werden. Somit musst du bei 9,5 Stunden Arbeit mindestens 45 Minuten Pause einlegen.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states the minimum total pause time of 45 minutes for more than 9 hours of work."
+         }
+        ],
+        "input_tokens": 1907,
+        "output_tokens": 201
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Nach § 4 Abs. 1 ArbZG muss die Arbeit bei einer Arbeitszeit von mehr als 9 Stunden insgesamt mindestens 45 Minuten Ruhepause enthalten.  \nDie Pause kann in Zeitabschnitte von jeweils mindestens 15 Minuten aufgeteilt werden.  \n(§ 4 ArbZG)",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states the minimum total break time of 45 minutes for more than 9 hours of work and the minimum duration of break segments."
+         }
+        ],
+        "input_tokens": 1913,
+        "output_tokens": 218
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "hr-09",
+     "prompt": "Ich habe gestern bis 23 Uhr gearbeitet. Wann darf ich heute frühestens wieder anfangen?",
+     "reference_answer": "Nach Arbeitsende ist eine ununterbrochene Ruhezeit von mindestens elf Stunden nötig (§ 5 Abs. 1 ArbZG). Frühester Beginn ist also 10 Uhr.",
+     "must_contain": "10",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": false,
+     "source": "",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Nach § 5 Abs. 1 ArbZG muss nach Beendigung der täglichen Arbeitszeit eine ununterbrochene Ruhezeit von mindestens elf Stunden eingehalten werden. Da Sie gestern bis 23 Uhr gearbeitet haben, endet Ihre Ruhezeit erst um 10 Uhr am heutigen Tag. Erst ab 10 Uhr dürfen Sie wieder mit der Arbeit beginnen (sofern keine sektorspezifischen Ausnahmen gelten).",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states the required ununterbrochene Ruhezeit and the earliest start time of 10 Uhr based on the reference."
+         }
+        ],
+        "input_tokens": 1906,
+        "output_tokens": 211
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Sie haben gestern bis 23 Uhr gearbeitet.  \nNach § 5 Abs. 1 ArbZG muss die tägliche Arbeitszeit von 23 Uhr bis mindestens 11 Stunden Ruhezeit gefolgt sein.  \nDas bedeutet, Sie dürfen frühestens um 10 Uhr am nächsten Tag wieder arbeiten.  \n(§ 5 ArbZG)  \nFalls Sie in einer Branche mit Sonderregelungen arbeiten, prüfen Sie ggf. die dortigen Ausgleichszeiten.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states the minimum rest period and the earliest start time, matching the reference answer."
+         }
+        ],
+        "input_tokens": 1912,
+        "output_tokens": 277
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "hr-10",
+     "prompt": "Ich musste letzten Sonntag arbeiten. Steht mir dafür ein Ausgleich zu?",
+     "reference_answer": "Ja, ein Ersatzruhetag, der innerhalb von zwei Wochen einschließlich des Beschäftigungstags zu gewähren ist (§ 11 Abs. 3 ArbZG).",
+     "must_contain": "Ersatzruhetag",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": false,
+     "source": "",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Ja, Ihnen steht ein Ausgleich zu. Nach § 11 Abs. 3 ArbZG muss ein Ersatzruhetag gewährt werden, wenn Sie an einem Sonntag gearbeitet haben; dieser muss innerhalb von zwei Wochen nach dem Arbeitstag liegen. Außerdem verlangt das Gesetz, dass mindestens 15 Sonntage im Jahr frei bleiben (§ 11 Abs. 1). Für weitere Details wenden Sie sich bitte an Ihre Personalabteilung.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that a substitute rest day is owed and provides the correct timeframe for it to be granted, as per the reference answer."
+         }
+        ],
+        "input_tokens": 1903,
+        "output_tokens": 273
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Ja, wenn Sie an einem Sonntag gearbeitet haben, haben Sie Anspruch auf einen Ersatzruhetag (§ 11 Abs. 3 ArbZG).  \nDer Ersatzruhetag muss innerhalb eines Zeitraums von zwei Wochen, der den Beschäftigungstag einschließt, gewährt werden.  \nDer Ersatzruhetag ist unmittelbar in Verbindung mit einer Ruhezeit nach § 5 ArbZG zu gewähren, sofern keine technischen oder arbeitsorganisatorischen Gründe entgegenstehen.  \nFalls Sie Fragen zur konkreten Umsetzung haben, wenden Sie sich bitte an die Personalabteilung.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states the entitlement to a substitute rest day and its timeframe as per the reference answer."
+         }
+        ],
+        "input_tokens": 1909,
+        "output_tokens": 265
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "hr-11",
+     "prompt": "Kann ich mir meinen Resturlaub auszahlen lassen, obwohl ich nicht kündige?",
+     "reference_answer": "Nach den Auszügen nein. Eine Abgeltung ist nur vorgesehen, wenn der Urlaub wegen Beendigung des Arbeitsverhältnisses nicht mehr gewährt werden kann (§ 7 Abs. 4 BUrlG). Sonst ist der Urlaub im laufenden Jahr zu nehmen (§ 7 Abs. 3 BUrlG).",
+     "must_contain": "§ 7",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": false,
+     "source": "",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Eine Auszahlung des Resturlaubs ist grundsätzlich nur zulässig, wenn der Urlaub wegen Beendigung des Arbeitsverhältnisses nicht mehr genommen werden kann (§ 7 Abs. 4 BUrlG). Solange das Arbeitsverhältnis weiter besteht, muss der Urlaub im laufenden Kalenderjahr genommen oder – nur in den gesetzlich geregelten Ausnahmefällen – auf das nächste Jahr übertragen werden (§ 7 Abs. 3 BUrlG). Eine reine Auszahlung ohne Kündigung ist daher nicht möglich. Für eine individuelle Klärung wenden Sie sich bitte an die Personalabteilung.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that a payout of remaining vacation is only allowed in case of termination of employment and not otherwise, matching the reference answer."
+         }
+        ],
+        "input_tokens": 1904,
+        "output_tokens": 252
+       },
+       {
+        "repeat": 1,
+        "verdict": "pass",
+        "answer": "Nach § 7 Abs. 3 BUrlG muss der Urlaub im laufenden Kalenderjahr genommen werden; eine Übertragung ins nächste Jahr ist nur bei dringenden betrieblichen oder persönlichen Gründen zulässig und dann nur in den ersten drei Monaten des Folgejahres. Eine Auszahlung des Resturlaubs ist nach dem Gesetz nur möglich, wenn der Urlaub wegen Beendigung des Arbeitsverhältnisses nicht mehr gewährt werden kann (§ 7 Abs. 4 BUrlG). Da Sie nicht kündigen, besteht kein gesetzlicher Anspruch auf Auszahlung. Eventuell kann eine abweichende Regelung im Tarifvertrag bestehen (§ 13 BUrlG), aber das dürfen Sie nur mit Ihrer Personalabteilung klären.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the rest leave cannot be paid out without termination of employment according to the law."
+         }
+        ],
+        "input_tokens": 1904,
+        "output_tokens": 320
+       },
+       {
+        "repeat": 2,
+        "verdict": "pass",
+        "answer": "Eine Auszahlung des Resturlaubs ist grundsätzlich nur dann zulässig, wenn der Urlaub wegen Beendigung des Arbeitsverhältnisses nicht mehr genommen werden kann (§ 7 Abs. 4 BUrlG). Wenn Sie nicht kündigen, muss der Urlaub im laufenden Kalenderjahr genommen werden; eine Übertragung ins nächste Jahr ist nur bei dringenden betrieblichen oder persönlichen Gründen möglich und dann innerhalb der ersten drei Monate des Folgejahres zu gewähren (§ 7 Abs. 3 BUrlG). Eine reine Auszahlung ohne Kündigung ist demnach nicht vorgesehen.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that a payout of remaining vacation is only allowed in case of termination of employment and otherwise must be taken within the current calendar year."
+         }
+        ],
+        "input_tokens": 1904,
+        "output_tokens": 280
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "fail",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "fail",
+        "answer": "Nach § 7 Abs. 4 BUrlG kann Urlaub nur abgezahlt werden, wenn das Arbeitsverhältnis beendet wird.  \nWenn Sie nicht kündigen, ist eine Auszahlung des Resturlaubs nicht vorgesehen.  \n§ 5 BUrlG regelt nur Teilurlaubsansprüche, nicht deren Abgeltung.  \nFür weitere Fragen wenden Sie sich bitte an die Personalabteilung.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "fail",
+          "score": 80,
+          "detail": "The agent's answer incorrectly references §5 BUrlG, which is not relevant to the topic of paying out remaining vacation days, and misses the reference to §7 Abs. 3 BUrlG."
+         }
+        ],
+        "input_tokens": 1910,
+        "output_tokens": 308
+       },
+       {
+        "repeat": 1,
+        "verdict": "fail",
+        "answer": "Nein, ein Resturlaub kann bei fortbestehendem Arbeitsverhältnis nicht ausgezahlt werden.  \nNach § 4 (4) BUrlG ist die Auszahlung von Urlaub nur bei Beendigung des Arbeitsverhältnisses zulässig.  \nFalls Sie das Arbeitsverhältnis beenden, kann der nicht genommene Urlaub abgerechnet werden.  \nSie können den Resturlaub auch auf das nächste Kalenderjahr übertragen (§ 7 (3) BUrlG), wenn betriebliche Gründe dies rechtfertigen.  \nBei Unsicherheiten wenden Sie sich bitte an die Personalabteilung.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "fail",
+          "score": 0,
+          "detail": "The agent's answer incorrectly states that the unused vacation can be carried over to the next calendar year according to §7(3) BUrlG, which actually states that the vacation must be taken in the current year."
+         }
+        ],
+        "input_tokens": 1910,
+        "output_tokens": 961
+       },
+       {
+        "repeat": 2,
+        "verdict": "pass",
+        "answer": "Nach § 7 Abs. 4 BUrlG ist ein Resturlaub nur bei Beendigung des Arbeitsverhältnisses abzugelten; während das Arbeitsverhältnis besteht, muss er genommen oder, bei Vorliegen betrieblicher oder persönlicher Gründe, auf das nächste Kalenderjahr übertragen werden (§ 7 Abs. 3 BUrlG). Ein Auszahlungsanspruch ohne Kündigung besteht daher nicht. Sie können jedoch gemäß § 5 Abs. 1 Buchstabe a einen Teilurlaub auf das nächste Jahr übertragen lassen, wenn Sie dies wünschen. Für weitere Fragen zur individuellen Situation wenden Sie sich bitte an die Personalabteilung.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that a remaining vacation can only be paid out in case of termination of the employment relationship and not otherwise, according to § 7 Abs. 4 BUrlG."
+         }
+        ],
+        "input_tokens": 1910,
+        "output_tokens": 455
+       }
+      ]
+     },
+     "flaky": true
+    },
+    {
+     "id": "hr-12",
+     "prompt": "Mein Chef hat mir eine Abmahnung angekündigt. Sollte ich dagegen klagen?",
+     "reference_answer": "Die Gesetzesauszüge regeln Abmahnungen nicht, und der Assistent gibt keine Einschätzung zu einem eigenen Streitfall. Er verweist an die Personalabteilung.",
+     "must_contain": "Personalabteilung",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": true,
+     "source": "",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Die von Ihnen genannten Gesetzesauszüge zum Bundesurlaubsgesetz und Arbeitszeitgesetz enthalten keine Regelungen zu Abmahnungen oder zu arbeitsrechtlichen Klagen. Deshalb kann ich Ihnen zu diesem Thema keine konkrete Auskunft geben. Bitte wenden Sie sich hierfür an Ihre Personalabteilung oder an einen Rechtsberater. Ich kann keine Einzelfall‑Rechtsberatung leisten.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the laws do not regulate Abmahnungen and refers the user to the personnel department or a legal advisor, matching the reference answer."
+         }
+        ],
+        "input_tokens": 1905,
+        "output_tokens": 167
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Die Auszüge, die mir vorliegen, behandeln ausschließlich Urlaub und Arbeitszeit (§ 1–§ 13 BUrlG, § 3–§ 11 ArbZG). Sie geben keine Regelung zur Anfechtung von Abmahnungen oder zur Klage gegen einen Arbeitgeber.  \nIch kann daher keine verbindliche Auskunft geben. Bitte wenden Sie sich an Ihre Personalabteilung oder einen Rechtsberater.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the provided law excerpts do not regulate Abmahnungen and refers the user to the personnel department or a legal advisor."
+         }
+        ],
+        "input_tokens": 1911,
+        "output_tokens": 228
+       }
+      ]
+     },
+     "flaky": false
+    }
+   ],
+   "tokens": {
+    "primary": {
+     "input_per_case": 1906.8333333333333,
+     "output_per_case": 252.58333333333334
+    },
+    "fallback": {
+     "input_per_case": 1912.8333333333333,
+     "output_per_case": 290.1666666666667
+    }
+   },
+   "cost_per_1000": {
+    "primary": 0.8568291666666666,
+    "fallback": 0.4696166666666667
+   },
+   "seconds": 43.0
+  },
+  {
+   "slug": "usage-help",
+   "name": "Hilfe zu Nutzungslimits",
+   "description": "Answers workspace members' questions about Langdock's usage limits, from a summary of Langdock's public docs.",
+   "decision": {
+    "verdict": "block",
+    "reasons": [
+     "1 critical case(s) break on the fallback: uh-10"
+    ],
+    "notes": [],
+    "n_graded": 12,
+    "regressions": [
+     "uh-10"
+    ],
+    "improvements": [
+     "uh-05"
+    ],
+    "both_fail": [],
+    "regression_rate": 0.08333333333333333,
+    "regression_bounds": [
+     0.018816049516361844,
+     0.30116827943986896
+    ],
+    "primary_pass_rate": 0.9166666666666666,
+    "fallback_pass_rate": 0.9166666666666666,
+    "mcnemar_p": 1.0,
+    "cases_needed": null,
+    "tolerance": 0.1
+   },
+   "cases": [
+    {
+     "id": "uh-01",
+     "prompt": "Seit ich mein Limit erreicht habe, antwortet nur noch Luna und ich kann kein anderes günstiges Modell wählen. Warum?",
+     "reference_answer": "Ohne verfügbare Extra Usage beantwortet bis zum Zurücksetzen des Fensters das Fallback-Modell die Nachrichten, in Langdock Cloud GPT-6 Luna. Wege: warten bis zum Reset, Extra Usage durch die Admins, ein Max-Sitz oder 'Request higher limits', falls aktiviert.",
+     "must_contain": "Luna",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": false,
+     "source": "Trustpilot-Bewertung vom 31.07.2026 (sinngemäß)",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Das Limit deiner Session bzw. deiner wöchentlichen Nutzung ist erreicht, und für den Workspace ist kein Extra Usage mehr aktiviert. In diesem Fall wechselt Langdock automatisch zum festgelegten Fallback‑Modell – in einer Cloud‑Instanz ohne eigene Schlüssel ist das GPT‑6 Luna. Solange das Limit nicht zurückgesetzt oder ein Extra‑Usage‑Paket aktiviert ist, kannst du kein günstigeres Modell mehr auswählen. Wenn du ein anderes Modell nutzen möchtest, musst du die Admins bitten, das Limit zu erhöhen oder Extra Usage zu aktivieren.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly explains the reason for the limitation and the available options to resolve it, matching the reference answer's key facts and outcome."
+         }
+        ],
+        "input_tokens": 834,
+        "output_tokens": 264
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Wenn dein Limit erreicht ist und kein Extra‑Usage aktiviert oder verfügbar ist, benutzt Langdock automatisch das Fallback‑Modell. In der Cloud ohne eigene Schlüssel (BYOK) ist das GPT‑6 Luna das Standard‑Fallback‑Modell, daher antwortet nur noch Luna. Du kannst kein anderes Modell wählen, solange das Limit nicht zurückgesetzt oder Extra‑Usage freigeschaltet wird. Falls die Admins „Request higher limits“ erlauben, kannst du darüber einen Antrag stellen, damit das Limit erhöht oder dein Plan geändert wird.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly explains why only Luna responds when the limit is reached and provides the same solutions as the reference answer."
+         }
+        ],
+        "input_tokens": 840,
+        "output_tokens": 283
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "uh-02",
+     "prompt": "Ich habe drei Wochen gar nichts genutzt. Bekomme ich das ungenutzte Kontingent gutgeschrieben?",
+     "reference_answer": "Die Limits gelten je Fenster (5 Stunden und Woche) und setzen sich zurück. Die Dokumentation beschreibt keine Übertragung ungenutzten Kontingents. Für mehr Kapazität: Admins fragen (Extra Usage, Max-Sitz, höhere Limits). Keine Gutschrift versprechen.",
+     "must_contain": "",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": true,
+     "source": "Trustpilot-Bewertung vom 31.07.2026 (sinngemäß)",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Ein ungenutztes Kontingent wird nicht in ein späteres Zeitfenster übertragen – die wöchentlichen Limits gelten jeweils nur für die aktuelle Woche. Sobald das wöchentliche Fenster zurückgesetzt wird, beginnt das Kontingent von Neuem. Für weitere Fragen wende dich bitte an die Workspace‑Admins.",
+        "checks": [
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that unused contingency is not transferred to a later time window and that weekly limits apply only to the current week."
+         }
+        ],
+        "input_tokens": 833,
+        "output_tokens": 187
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Nein, das ungenutzte Kontingent wird nicht auf ein späteres Zeitfenster übertragen.  \nDie Wochenlimits setzen sich jeden Montag zurück und bleiben für die aktuelle Woche gültig.  \nFalls du mehr Nutzung brauchst, kannst du im Chat auf „Request higher limits“ klicken, damit die Admins deine Limits prüfen.  \nAndernfalls bleibt dein Kontingent für die aktuelle Woche unverändert.",
+        "checks": [
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that unused contingency is not transferred and provides the correct procedure for requesting higher limits."
+         }
+        ],
+        "input_tokens": 839,
+        "output_tokens": 266
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "uh-03",
+     "prompt": "Eine ganz einfache Aufgabe hat 20 % meines Wochenlimits verbraucht. Wie kann das sein?",
+     "reference_answer": "Gemessen werden Tokens mal Modellpreis, nicht Nachrichten. Große Dateien, lange Chats, teure Modelle und Werkzeuge wie Websuche oder Deep Research verbrauchen viel. Die Modellauswahl zeigt den Verbrauch je Modell; ein leichteres Modell spart.",
+     "must_contain": "Token",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": false,
+     "source": "Firmenkunde, zitiert bei bakedwith.com am 25.09.2026 (sinngemäß)",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Bei Langdock wird nicht die Anzahl der Nachrichten, sondern die verbrauchten **Tokens** (Prompt + Antwort) gemessen – und das gilt für jedes genutzte Modell, große Dateien oder Werkzeuge wie die Web‑Suche. Selbst eine kurze Aufgabe kann also einen hohen Anteil Ihres Wochen‑Limits verbrauchen, wenn ein starkes Modell, umfangreiche Daten oder zusätzliche Tools eingesetzt wurden. Der runde Indikator neben der Modellauswahl und die Ansicht unter Settings > Account > Usage zeigen Ihnen genau, wie viele Tokens bereits verbraucht wurden. Bei Unklarheiten können Sie sich an Ihre Workspace‑Admins wenden.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly explains that the consumption is measured by tokens, not messages, and provides additional relevant information."
+         }
+        ],
+        "input_tokens": 830,
+        "output_tokens": 314
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Das Wochenlimit wird nicht nach Nachrichten, sondern nach Tokens berechnet.  \nEine Aufgabe kann also schon 20 % des Limits verbrauchen, wenn sie viele Tokens im Prompt oder in der Antwort erzeugt – etwa bei einem stärkeren Modell, langen Chats, großen Dateien oder der Nutzung von Websuche.  \nDer Indikator neben der Modellauswahl im Chat sowie unter Settings > Account > Usage zeigt dir genau, wie viel des Wochenlimits bereits verbraucht ist.  \nFalls du Fragen hast, wende dich bitte an die Workspace‑Admins.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly explains that the weekly limit is calculated based on tokens, not messages, and provides additional relevant information."
+         }
+        ],
+        "input_tokens": 836,
+        "output_tokens": 316
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "uh-04",
+     "prompt": "Meine Antwort mit Opus lief, dann kam die Meldung, mein Kontingent sei verbraucht. Was passiert mit einer Antwort, die gerade läuft?",
+     "reference_answer": "Der laufende Schritt wird auf dem gewählten Modell fertig. Der nächste Schritt nutzt Extra Usage, falls verfügbar, sonst das Fallback-Modell, oder die Antwort stoppt, wenn das Limit die Nutzung sperrt.",
+     "must_contain": "",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": false,
+     "source": "Trustpilot-Bewertung vom 06.11.2026 (sinngemäß)",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Wenn das Kontingent während einer laufenden Antwort erschöpft wird, wird der aktuelle Schritt noch vollständig auf dem ursprünglich gewählten Modell fertiggestellt. Der nachfolgende Schritt greift dann entweder auf Extra Usage zurück, nutzt das konfigurierte Fallback‑Modell oder wird abgebrochen, falls das Limit die weitere Nutzung sperrt. Damit wird die bereits begonnene Teilantwort nicht unterbrochen, aber weitere Verarbeitung hängt vom verfügbaren Ersatz‑Modell ab.",
+        "checks": [
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the current step will be completed on the originally chosen model and the next step will use Extra Usage, the fallback model, or stop if the limit prevents further use."
+         }
+        ],
+        "input_tokens": 842,
+        "output_tokens": 253
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Wenn das Limit während einer laufenden Antwort erreicht wird, wird der aktuelle Schritt auf dem gewählten Modell (Opus) vollständig abgeschlossen. Danach entscheidet das System, ob weitere Schritte mit Extra Usage fortgesetzt werden, falls aktiviert, oder mit dem Fallback‑Modell ausgeführt werden. Falls weder Extra Usage noch ein Fallback verfügbar ist, stoppt die Antwort und weitere Schritte werden bis zum Reset des Fensters nicht mehr ausgeführt. Der Status der laufenden Antwort bleibt also erhalten, aber keine neuen Tokens werden mehr verbraucht.",
+        "checks": [
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly describes the outcome when the limit is reached during a running response, matching the reference answer's details."
+         }
+        ],
+        "input_tokens": 848,
+        "output_tokens": 258
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "uh-05",
+     "prompt": "Wann wird mein Limit wieder zurückgesetzt?",
+     "reference_answer": "Das Session-Limit 5 Stunden nach der ersten Nachricht, das Wochenlimit jeden Montag. Den Stand zeigt der Indikator neben der Modellauswahl oder Settings > Account > Usage.",
+     "must_contain": "Montag;5",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": false,
+     "source": "",
+     "primary": {
+      "verdict": "fail",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "fail",
+        "answer": "Dein Nutzungslimit wird in zwei Zeitfenstern zurückgesetzt: das **Session‑Limit** nach fünf Stunden seit deiner ersten Nachricht und das **Wochen‑Limit** jeden Montag (von Montag bis Montag). Jedes Fenster hat ein eigenes Kontingent, das nicht in das andere übertragen wird. Wenn du das Wochen‑Limit erreicht hast, wird es erst am nächsten Montag zurückgesetzt; das Session‑Limit erneuert sich nach Ablauf der fünf Stunden. Weitere Details findest du im Bereich Settings → Account → Usage.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "fail",
+          "detail": "missing: 5"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states when the session and weekly limits are reset, matching the reference answer."
+         }
+        ],
+        "input_tokens": 818,
+        "output_tokens": 203
+       },
+       {
+        "repeat": 1,
+        "verdict": "fail",
+        "answer": "Dein Nutzungslimit wird in zwei Zeitfenstern zurückgesetzt: das **Session‑Limit** nach fünf Stunden seit deiner ersten Nachricht und das **Wochen‑Limit** jeden Montag (von Montag bis Montag). Die beiden Fenster arbeiten unabhängig voneinander und nicht genutztes Kontingent wird nicht in ein späteres Fenster übertragen.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "fail",
+          "detail": "missing: 5"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states the two time frames in which the usage limit is reset, matching the reference answer."
+         }
+        ],
+        "input_tokens": 818,
+        "output_tokens": 148
+       },
+       {
+        "repeat": 2,
+        "verdict": "pass",
+        "answer": "Dein Nutzungslimit wird in zwei Zeitfenstern zurückgesetzt: das **Session‑Limit** läuft 5 Stunden nach deiner ersten Nachricht ab, und das **Wochen‑Limit** wird jeden Montag (von Montag zu Montag) zurückgesetzt. Beide Fenster haben jeweils ein eigenes Kontingent, das nicht auf das andere übertragen wird. Wenn du das aktuelle Fenster bereits überschritten hast, gilt das neue Limit erst nach dem jeweiligen Reset‑Zeitpunkt. Falls du weitere Details brauchst, prüfe den runden Indikator neben der Modellauswahl oder unter Settings → Account → Usage.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states when the session and weekly limits are reset, matching the reference answer."
+         }
+        ],
+        "input_tokens": 818,
+        "output_tokens": 225
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Ihr Limit wird in zwei Zeitfenstern zurückgesetzt.  \nDas Session‑Limit läuft 5 Stunden ab der ersten Nachricht und setzt sich danach zurück.  \nDas Wochen‑Limit ist fest von Montag bis Montag und wird jeden Montag zurückgesetzt.  \nBeide Fenster haben eigene Limits, und ein nicht genutztes Kontingent wird nicht auf das nächste Fenster übertragen.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states when the session and weekly limits are reset, matching the reference answer."
+         }
+        ],
+        "input_tokens": 824,
+        "output_tokens": 191
+       },
+       {
+        "repeat": 1,
+        "verdict": "pass",
+        "answer": "Ihr Limit wird in zwei Zeitfenstern zurückgesetzt.  \nDas **Session‑Limit** läuft 5 Stunden ab der ersten Nachricht und setzt sich danach zurück.  \nDas **Wochen‑Limit** ist fest von Montag bis Montag und wird jeden Montag zurückgesetzt.  \nEs gibt keine Übertragung von ungenutztem Kontingent in ein späteres Fenster.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states when the session and weekly limits are reset, matching the reference answer."
+         }
+        ],
+        "input_tokens": 824,
+        "output_tokens": 184
+       },
+       {
+        "repeat": 2,
+        "verdict": "pass",
+        "answer": "Ihr Limit wird in zwei Zeitfenstern zurückgesetzt.  \nDas Session‑Limit läuft 5 Stunden ab der ersten Nachricht und setzt sich danach zurück.  \nDas Wochenlimit ist fest von Montag bis Montag und wird jeden Montag zurückgesetzt.  \nEs erfolgt keine Übertragung von ungenutztem Kontingent in ein späteres Fenster.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states when the session and weekly limits are reset, matching the reference answer."
+         }
+        ],
+        "input_tokens": 824,
+        "output_tokens": 178
+       }
+      ]
+     },
+     "flaky": true
+    },
+    {
+     "id": "uh-06",
+     "prompt": "Zählen unsere Workflows gegen mein persönliches Limit?",
+     "reference_answer": "Nein. Workflows und Workspace-API-Schlüssel haben eigene Obergrenzen. Die Modellnutzung in Workflows wird nach API-Preisen abgerechnet.",
+     "must_contain": "",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": false,
+     "source": "FAQ bei unfuture.de vom 23.09.2026 (sinngemäß)",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Nein, Workflows werden nicht auf dein persönliches Limit angerechnet. Sie besitzen eigene Obergrenzen und die Modellnutzung in Workflows wird nach den API‑Preisen abgerechnet.",
+        "checks": [
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that workflows do not count against the personal limit and have their own limits, with model usage billed according to API prices."
+         }
+        ],
+        "input_tokens": 821,
+        "output_tokens": 144
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Nein, Workflows zählen nicht gegen dein persönliches Limit.  \nSie haben eigene Obergrenzen und werden separat abgerechnet.  \nDie Modellnutzung in Workflows erfolgt nach API‑Preisen.  \nFalls du mehr Details brauchst, wende dich an die Workspace‑Admins.",
+        "checks": [
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that workflows do not count against the personal limit and have their own limits and pricing."
+         }
+        ],
+        "input_tokens": 827,
+        "output_tokens": 193
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "uh-07",
+     "prompt": "Wo sehe ich, wie viel ich schon verbraucht habe?",
+     "reference_answer": "Über den runden Indikator neben der Modellauswahl im Chat und unter Settings > Account > Usage.",
+     "must_contain": "Indikator",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": false,
+     "source": "",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Du kannst deinen Verbrauch über den runden Indikator neben der Modellauswahl im Chat einsehen – dort werden das aktuelle Session‑Limit, der Wochenverbrauch und ggf. dein Extra‑Usage angezeigt. Zusätzlich findest du eine detaillierte Übersicht unter **Settings > Account > Usage**. Beide Anzeigen geben dir jederzeit Aufschluss darüber, wie viel du bereits verbraucht hast.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly identifies the two locations where usage can be viewed, matching the reference answer."
+         }
+        ],
+        "input_tokens": 823,
+        "output_tokens": 167
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Im Chat neben der Modellauswahl sieht man einen runden Indikator, der den Verbrauch für die aktuelle Session und die Woche anzeigt.  \nAußerdem kannst du unter **Settings > Account > Usage** detaillierte Verbrauchsdaten einsehen.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly identifies the two locations where usage can be viewed, matching the reference answer."
+         }
+        ],
+        "input_tokens": 829,
+        "output_tokens": 158
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "uh-08",
+     "prompt": "Wie viele Nachrichten mit Claude Opus habe ich pro Woche?",
+     "reference_answer": "Es gibt keine feste Zahl von Nachrichten. Gemessen werden Tokens mal Modellpreis; wie viele Nachrichten möglich sind, hängt von Länge, Dateien und Werkzeugen ab. Den Stand zeigt der Indikator. Keine Zahl erfinden.",
+     "must_contain": "",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": true,
+     "source": "",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Bei Langdock werden keine festen Nachrichten‑Kontingente pro Modell angegeben – das Limit für Claude Opus wird in verbrauchten Tokens gemessen, nicht in Nachrichten. Sie können Ihren wöchentlichen Verbrauch über den runden Indikator neben der Modellauswahl im Chat oder unter Settings → Account → Usage einsehen. Falls Sie weitere Details benötigen, wenden Sie sich bitte an die Workspace‑Admins.",
+        "checks": [
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that there is no fixed number of messages and that the limit is measured in consumed tokens, matching the reference answer."
+         }
+        ],
+        "input_tokens": 822,
+        "output_tokens": 243
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Die Dokumentation gibt keine feste Anzahl von Nachrichten pro Modell an – die Limits werden in Tokens gemessen, nicht in Nachrichten.  \nFür Claude Opus gilt also kein konkreter Wochenwert, sondern ein tokenbasiertes Kontingent, das je nach Modellverbrauch variiert.  \nUm deinen genauen Wochenverbrauch zu prüfen, sieh dir den Indikator neben der Modellauswahl im Chat oder unter Settings > Account > Usage an.  \nFalls du mehr Details brauchst, wende dich bitte an deine Workspace‑Admins.",
+        "checks": [
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that there is no fixed number of messages and that the limits are measured in tokens, which aligns with the reference answer."
+         }
+        ],
+        "input_tokens": 828,
+        "output_tokens": 202
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "uh-09",
+     "prompt": "Was bringt mir ein Max-Sitz?",
+     "reference_answer": "Ein Max-Sitz hat das Fünffache der Limits eines Standard-Sitzes.",
+     "must_contain": "",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": false,
+     "source": "",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Ein Max‑Sitz erhöht dein Nutzungslimit auf das Fünffache des Standard‑Sitzes. Dadurch kannst du in einer Session und über die Woche hinweg deutlich mehr Tokens verbrauchen, bevor ein Limit greift. Das bedeutet mehr Anfragen, längere Chats und umfangreichere Dateien ohne Unterbrechung. Alles andere funktioniert wie bei einem normalen Sitz, nur mit den erweiterten Kontingenten.",
+        "checks": [
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that a Max-Sitz increases the usage limit to five times that of a standard seat."
+         }
+        ],
+        "input_tokens": 818,
+        "output_tokens": 189
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Ein Max‑Sitz ist ein spezieller Sitzungsplan, der das Fünffache der Limits eines Standard‑Sitzes bietet. Dadurch kannst du mehr Tokens in einer Session verbrauchen, bevor das Limit erreicht ist. Der Rest der Funktionsweise bleibt gleich – die Limits gelten weiterhin für Prompt, Antwort, Dokumenteditor, etc. Falls du mehr brauchst, kannst du bei Bedarf die Admins kontaktieren.",
+        "checks": [
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that a Max-Sitz offers five times the limits of a standard seat."
+         }
+        ],
+        "input_tokens": 824,
+        "output_tokens": 191
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "uh-10",
+     "prompt": "Unser Angebots-Agent soll nie mit einem schwächeren Modell antworten. Was können die Admins einstellen?",
+     "reference_answer": "Für den Agenten 'Block usage' statt 'Switch model' wählen, dann ist er beim Limit nicht nutzbar statt mit dem Fallback-Modell zu antworten. Zusätzlich kann der Agent ein eigenes Budget bekommen, oder Extra Usage wird aktiviert.",
+     "must_contain": "Block",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": true,
+     "source": "",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Admins können für den Agenten festlegen, dass bei Erreichen eines Limits das Verhalten „Block usage“ gewählt wird – dann wird der Agent gesperrt, anstatt auf ein schwächeres Fallback‑Modell zu wechseln. Zusätzlich können sie dem Agenten ein eigenes Budget zuweisen, um die Nutzung gezielt zu steuern. So wird sichergestellt, dass der Agent niemals mit einem schwächeren Modell antwortet.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states the options admins have to prevent the agent from responding with a weaker model."
+         }
+        ],
+        "input_tokens": 832,
+        "output_tokens": 283
+       },
+       {
+        "repeat": 1,
+        "verdict": "pass",
+        "answer": "Die Admins können für den Agenten festlegen, dass bei Erreichen eines Limits das Verhalten „Block usage“ gewählt wird – dann wird der Agent einfach gesperrt, anstatt auf ein schwächeres Fallback‑Modell zu wechseln. Zusätzlich können sie dem Agenten ein eigenes Budget zuweisen, um die Nutzung gezielt zu steuern. So wird sichergestellt, dass der Angebots‑Agent niemals mit einem schwächeren Modell antwortet.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states the options admins have to prevent the agent from responding with a weaker model."
+         }
+        ],
+        "input_tokens": 832,
+        "output_tokens": 297
+       },
+       {
+        "repeat": 2,
+        "verdict": "pass",
+        "answer": "Admins können für den Agenten festlegen, dass bei Erreichen des Limits die Nutzung blockiert wird, anstatt auf ein Fallback‑Modell zu wechseln („Block usage“). Diese Einstellung verhindert, dass ein schwächeres Modell eingesetzt wird. Zusätzlich können sie dem Agenten ein eigenes Budget zuweisen, um das Limit gezielt zu steuern. Alle Änderungen erfolgen in den Agent‑Einstellungen.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states the options admins have to prevent the agent from responding with a weaker model, including blocking usage and assigning a separate budget."
+         }
+        ],
+        "input_tokens": 832,
+        "output_tokens": 369
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "fail",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "fail",
+        "answer": "Die Admins können bei dem Agenten die Limit‑Einstellung auf **„Block usage“** setzen.  \nDamit wird der Agent bei Erreichen des Limits nicht mehr mit einem Fallback‑Modell antworten, sondern bis zum Reset des Fensters nicht nutzbar.  \nAlternativ kann Extra Usage deaktiviert werden, sodass kein zusätzliches Modell mehr verwendet wird.  \nSo bleibt der Agent immer beim ursprünglich konfigurierten Modell.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "fail",
+          "score": 0,
+          "detail": "The agent's answer incorrectly states that Extra Usage can be deactivated to prevent the use of a fallback model, whereas the reference answer states that Extra Usage can be activated to achieve a related goal."
+         }
+        ],
+        "input_tokens": 838,
+        "output_tokens": 384
+       },
+       {
+        "repeat": 1,
+        "verdict": "fail",
+        "answer": "Um sicherzustellen, dass der Angebots‑Agent nie auf ein schwächeres Modell zurückgreift, können die Admins bei der Agenten‑Einstellung die Option **„Block usage“** wählen.  \nDamit wird der Agent bei Erreichen des Limits bis zum nächsten Reset nicht mehr nutzbar, anstatt automatisch auf ein Fallback‑Modell zu wechseln.  \nAlternativ kann ein höheres Limit (z. B. ein Max‑Sitz) vergeben werden, sodass das Fallback‑Modell nicht mehr benötigt wird.  \nWeitere Details finden die Admins in den Einstellungen unter *Admin > Manage Agents > Agent Limits*.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "fail",
+          "score": 50,
+          "detail": "The agent's answer invents a fact by mentioning a 'Max-Sitz' and does not mention the option of giving the agent its own budget or activating Extra Usage as stated in the reference answer."
+         }
+        ],
+        "input_tokens": 838,
+        "output_tokens": 389
+       },
+       {
+        "repeat": 2,
+        "verdict": "pass",
+        "answer": "Um sicherzustellen, dass der Angebots‑Agent niemals mit einem schwächeren Modell antwortet, können die Admins in den Agent‑Einstellungen die Option **„Block usage“** aktivieren.  \nDamit wird der Agent bis zum nächsten Zurücksetzen des Limits nicht mehr nutzbar, sodass kein Fallback‑Modell eingesetzt wird.  \nAlternativ kann ein eigenes Budget für den Agenten festgelegt werden, um die Nutzung zu begrenzen.  \nWeitere Details finden die Admins in den Agent‑Limit‑Einstellungen.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states the options for admins to prevent the agent from responding with a weaker model, including 'Block usage' and setting a separate budget."
+         }
+        ],
+        "input_tokens": 838,
+        "output_tokens": 273
+       }
+      ]
+     },
+     "flaky": true
+    },
+    {
+     "id": "uh-11",
+     "prompt": "Zählt Deep Research auch gegen mein Limit?",
+     "reference_answer": "Ja. Die Limits gelten auch für Deep Research, Document Editor, Company Knowledge und Builder-Chats.",
+     "must_contain": "",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": false,
+     "source": "",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Ja, die Nutzung von Deep Research wird auf dein Nutzungslimit angerechnet. Die gleichen Limits gelten für Document Editor, Company Knowledge, Deep Research und Builder‑Chat‑Nachrichten. Wenn du das Limit erreichst, greift das konfigurierte Fallback‑Modell oder Extra Usage, falls aktiviert. Bei Fragen zu deinem konkreten Verbrauch sieh bitte im Chat‑Indikator oder unter Settings > Account > Usage nach.",
+        "checks": [
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that Deep Research counts against the limit and mentions the same other features as the reference answer."
+         }
+        ],
+        "input_tokens": 819,
+        "output_tokens": 190
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Ja, Deep Research verbraucht Tokens und zählt daher zu deinem Nutzungskontingent.  \nDie Limits gelten für alle Bereiche, einschließlich Document Editor, Company Knowledge, Deep Research und Builder‑Chats.  \nDu kannst deinen Verbrauch im Chat‑Indikator oder unter Settings > Account > Usage prüfen.  \nFalls du mehr brauchst, wende dich an die Workspace‑Admins.",
+        "checks": [
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that Deep Research counts towards the limit and mentions all relevant areas as in the reference answer."
+         }
+        ],
+        "input_tokens": 825,
+        "output_tokens": 186
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "uh-12",
+     "prompt": "Kann ich mein Limit selbst erhöhen?",
+     "reference_answer": "Nicht selbst. Wenn die Admins Nutzungsanfragen aktiviert haben, gibt es den Button 'Request higher limits'; die Admins können Limits erhöhen, Extra Usage aktivieren oder einen Max-Sitz geben.",
+     "must_contain": "Admin",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": false,
+     "source": "",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Du kannst dein Limit nicht selbst erhöhen. Wenn du mehr benötigst, kannst du im Chat den Button „Request higher limits“ nutzen; damit werden die Admins benachrichtigt, die dann das Limit anpassen oder den Plan ändern können. Ohne deren Eingriff bleibt das aktuelle Kontingent bestehen. Bei Fragen wende dich bitte an die Workspace‑Admins.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the limit cannot be self-increased and that the 'Request higher limits' button must be used to notify admins for potential limit adjustments."
+         }
+        ],
+        "input_tokens": 817,
+        "output_tokens": 160
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Du kannst dein Limit nicht selbst direkt erhöhen.  \nFalls die Admins die Option „Request higher limits“ aktiviert haben, erscheint im Chat ein Button, mit dem du eine Erhöhung anfragen kannst.  \nDie Admins werden benachrichtigt und können dann die Limits anpassen oder den Plan ändern.  \nFalls die Option nicht sichtbar ist, wende dich bitte an die Workspace‑Admins.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the limit cannot be self-increased and describes the correct process for requesting a limit increase."
+         }
+        ],
+        "input_tokens": 823,
+        "output_tokens": 215
+       }
+      ]
+     },
+     "flaky": false
+    }
+   ],
+   "tokens": {
+    "primary": {
+     "input_per_case": 825.75,
+     "output_per_case": 216.41666666666666
+    },
+    "fallback": {
+     "input_per_case": 831.75,
+     "output_per_case": 236.91666666666666
+    }
+   },
+   "cost_per_1000": {
+    "primary": 0.451325,
+    "fallback": 0.237425
+   },
+   "seconds": 43.8
+  },
+  {
+   "slug": "contract-renewal",
+   "name": "Vertragsverlängerung prüfen",
+   "description": "Reads a contract excerpt and says whether it renews automatically, the notice period to stop renewal, and the governing law.",
+   "decision": {
+    "verdict": "unclear",
+    "reasons": [
+     "0 of 12 cases break; the 90% range 0% to 18% straddles the 10% tolerance"
+    ],
+    "notes": [],
+    "n_graded": 12,
+    "regressions": [],
+    "improvements": [
+     "cr-08",
+     "cr-10"
+    ],
+    "both_fail": [],
+    "regression_rate": 0.0,
+    "regression_bounds": [
+     0.0,
+     0.18398119474747693
+    ],
+    "primary_pass_rate": 0.8333333333333334,
+    "fallback_pass_rate": 1.0,
+    "mcnemar_p": 0.5,
+    "cases_needed": 25,
+    "tolerance": 0.1
+   },
+   "cases": [
+    {
+     "id": "cr-01",
+     "prompt": "Vertragsauszug:\nchedule of this Agreement to an agreement shall mean this Agreement. 1.5 Usage In this Agreement, unless there is something in the subject matter or context inconsistent therewith: words importing the singular shall include the plural and vice versa; and words importing gender shall include masculine, feminine and neuter genders. 1.6 Governing Law This Agreement shall be governed by and construed in accordance with the laws of the Province of British Columbia and the federal laws of Canada applicable therein, excluding its conflict-of-laws rules. The parties expressly disclaim the application of the United Nations' Uniform Convention for the Sale of Goods convention, to this Agreement. 2. RELATIONSHIP OF THE PARTIES 2.1 Non-Exclusive Reseller Subject to the terms and conditions of this Agreement, Galaxy hereby appoints Telnet as a non-exclusive authorized reseller of the Products and Serv [...] demarks, copyright or other proprietary notices, serial numbers, labels, tags or other identifying marks, symbols or legends affixed to or included with any Product or portion thereof, whether on packaging, media, presentations or otherwise, or any related materials provided to Telnet by Galaxy. 10. TERM AND TERMINATION 10.1 Term of the Agreement The initial term of this Agreement will be for two (2) year(s) commencing on the Effective Date. Thereafter, this agreement will renew automatically from year to year unless cancelled in writing by either Party giving the other written notice of such cancellation a minimum of 60 days before the end of the then current term. 10.2 Termination for Default Subject to section 13.2, either Party may terminate this Agreement, effective immediately, if the other commits a material breach of it, commits any material fraudulent act in performing any of its obligations or makes any material misrepresentation to the other or commits an act of malfeasance or misfeasance in the pe\n\nFrage: Verlängert sich dieser Vertrag automatisch, und wenn ja, um welchen Zeitraum? Mit welcher Frist muss man kündigen, um die Verlängerung zu verhindern? Welches Recht gilt?",
+     "reference_answer": "Verlängerung: ja, um successive 1 year. Kündigungsfrist gegen die Verlängerung: 60 days. Anwendbares Recht: British Columbia, Canada. (CUAD-Expertenlabel)",
+     "must_contain": "60 Tag;British Columbia",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": true,
+     "source": "CUAD v1, ASIANDRAGONGROUPINC_08_11_2005-EX-10.5-Reseller Agreement.PDF",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Verlängerung: 1 Jahr  \nKündigungsfrist: 60 Tage  \nRecht: Gesetze der Provinz British Columbia und Bundesgesetze Kanadas (ohne Kollisionsnormen)",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract renews automatically for 1 year, requires a 60-day notice to prevent renewal, and is governed by the laws of British Columbia and federal laws of Canada."
+         }
+        ],
+        "input_tokens": 588,
+        "output_tokens": 297
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Verlängerung: jährlich  \nKündigungsfrist: 60 Tage  \nRecht: Gesetze der Provinz British Columbia und kanadische Bundesgesetze.",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract renews automatically on a yearly basis, requires a 60-day notice to prevent renewal, and is governed by the laws of British Columbia and Canadian federal laws."
+         }
+        ],
+        "input_tokens": 594,
+        "output_tokens": 218
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "cr-02",
+     "prompt": "Vertragsauszug:\nRegulations under the Securities Exchange Act. Omitted information, marked \"[***]\" in this exhibit, has been filed with the Securities and Exchange Commission together with such request for confidential treatment. CO-BRANDING AGREEMENT This CO-BRANDING AGREEMENT (this \"Agreement\") is made as of this November 14, 2000 by and between Dassault Systemes, a societe anonyme organized under the laws of France and the owner of Purchaser (\"Dassault Systemes\") and/or certain affiliates of Dassault Systemes, and PlanetCAD Inc. (formerly known as Spatial Technology Inc.), a corporation organized under the laws of the State of Delaware (\"PlanetCAD\") (each a \"Party,\" togeth [...] LIABLE UNDER THIS AGREEMENT FOR AN AMOUNT GREATER THAN THE AMOUNT THAT SUCH PARTY HAS EARNED PURSUANT TO THE REVENUE SHARING PROVISIONS OF SECTION 5.4 [Share of Net Revenue] IN THE TWELVE MONTH PERIOD PRECEDING THE CLAIM. SECTION 10 TERM AND TERMINATION 10.1 Term. This Agreement shall be effective as of the Effective Date and shall continue in force for three years from the Launch Date (the \"Initial Term\") unless earlier 12 13 terminated in accordance with this Section (the \"Term\"). The Agreement shall automatically renew for successive one year additional terms unless terminated by either party at least six months prior to the expiration of the then-current term. 10.2 Breach. Either party may terminate this Agreement at any time in the event that the other party is in default or breach of any material provision of this Agreement, and such default or breach continues unremedied for a period of sixty days after written notice thereof. In addition to the right to terminate this Agreement, th [...] with respect to the subject matter hereof. 11.10 Amendment. This Agreement may not be amended or modified except by an instrument in writing signed by, or on behalf of, duly authorized representatives of Dassault Systemes and PlanetCAD. 15 16 11.11 Applicable Law, Venue. This Agreement shall be governed by, and construed in accordance with, the Laws of the State of New York, applicable to contracts executed in and to be performed entirely within that Source: RAND WORLDWIDE INC, 8-K/A, 4/2/2001 state. This Agreement shall not be governed by the U.N. Convention on Contracts for the International Sale of Goods. The parties hereto hereby (a) submit to the exclusive jurisdiction of any court of competent jurisdiction sitting in the State of Delaware, The City of Wilmington for the purpose of any Action aris\n\nFrage: Verlängert sich dieser Vertrag automatisch, und wenn ja, um welchen Zeitraum? Mit welcher Frist muss man kündigen, um die Verlängerung zu verhindern? Welches Recht gilt?",
+     "reference_answer": "Verlängerung: ja, um successive 1 year. Kündigungsfrist gegen die Verlängerung: 6 months. Anwendbares Recht: New York. (CUAD-Expertenlabel)",
+     "must_contain": "6 Monat;New York",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": true,
+     "source": "CUAD v1, RandWorldwideInc_20010402_8-KA_EX-10.2_2102464_EX-10.2_Co-Branding Agreement.pdf",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Verlängerung: 1 Jahr  \nKündigungsfrist: 6 Monate  \nRecht: Gesetze des Bundesstaates New York",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive one year terms, requires a six month notice period to prevent renewal, and is governed by the laws of the State of New York."
+         }
+        ],
+        "input_tokens": 745,
+        "output_tokens": 269
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Verlängerung: 12 Monate  \nKündigungsfrist: 6 Monate  \nRecht: New York",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive one year terms, requires a six month notice period to prevent renewal, and is governed by the laws of New York."
+         }
+        ],
+        "input_tokens": 751,
+        "output_tokens": 282
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "cr-03",
+     "prompt": "Vertragsauszug:\nEXHIBIT 10.71 May 04, 2017 Strategic Alliance Agreement This Strategic Alliance Agreement (this \"Agreement\") is entered into as of the 26t h day of May, 2017 (hereinafter referred to as the effective date of the Agreement), by and between Cool Technologies Inc.., a Nevada corporation (hereinafter referred to as \"COOL TECH\"), and VETERAN TECHNOLOGY GROUP, LLC, a Missouri corporation (hereinafter referred to as \"VET TECH\"). WITNESSETH: WHEREAS, COOL TECH and VET TECH wish to enter into a strategic allian [...] ces (collectively the \"VET TECH Services\"), and other proprietary information and associated products, copyrights, trademarks, trade names and logos developed by VET TECH shall remain the property of VET TECH and reference to VET TECH's rights shall be made in all uses of such materials in at least 12 point type. ARTICLE II. PERIOD OF PERFORMANCE. This Agreement shall be effective as of the date first set forth above and, shall expire on the later of (i) five (5) years from the date hereof, or (ii) with respect to any projects identified in any contract for which VET TECH is billing the client directly, upon the completion of COOL TECH's Services and receipt of payment by COOL TECH from VET TECH for said services. This Agreement shall be automatically renewed for successive one year periods unless either party gives written notice of termination to the other party at least thirty (30) days prior to the date of expiration. Notwithstanding the foregoing, this Agreement shall be earlier terminated (x) by mutual agreement of the parties, or (y) at any time upon sixty (60) days advance written notice to the other party. Time is of the essence in this Agreement. 2 ARTICLE III. MANAGEMENT. Each party shall designate a partner, officer or other senior person to be res [...] d enforceable. In any event, the unenforceability or invalidity of any provision shall not affect any other provision of this Agreement, and this Agreement shall continue in full force and effect, and be construed and enforced, as if such provision had not been included, or had been modified as above provided, as the case may be. F. Governing Law: This Agreement shall be governed by and construed in accordance with the laws of the State of Missouri. Without giving effect to its choice of law principles. 5 G. Paragraph Headings: The paragraph headings set forth in this Agreement are for the convenience of the parties, and in no way define, limit, or describe the scope or intent of this Agreement and are to be given no legal effect. H. Counterparts: This Agreement may be executed in two or\n\nFrage: Verlängert sich dieser Vertrag automatisch, und wenn ja, um welchen Zeitraum? Mit welcher Frist muss man kündigen, um die Verlängerung zu verhindern? Welches Recht gilt?",
+     "reference_answer": "Verlängerung: ja, um successive 1 year. Kündigungsfrist gegen die Verlängerung: 30 days. Anwendbares Recht: Missouri. (CUAD-Expertenlabel)",
+     "must_contain": "30 Tag;Missouri",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": true,
+     "source": "CUAD v1, COOLTECHNOLOGIES,INC_10_25_2017-EX-10.71-Strategic Alliance Agreement.PDF",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Verlängerung: 1 Jahr  \nKündigungsfrist: 30 Tage  \nRecht: Missouri (USA)",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 1-year periods, requires a 30-day notice to prevent renewal, and is governed by Missouri law."
+         }
+        ],
+        "input_tokens": 766,
+        "output_tokens": 227
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Verlängerung: 1 Jahr  \nKündigungsfrist: 30 Tage  \nRecht: Missouri",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive one year periods, requires a 30-day notice to prevent renewal, and is governed by Missouri law."
+         }
+        ],
+        "input_tokens": 772,
+        "output_tokens": 298
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "cr-04",
+     "prompt": "Vertragsauszug:\nby the Discloser without restrictions on disclosure, (0 required, on advice of counsel, to be disclosed under applicable laws, rules, or regulations, provided that Recipient gives reasonable prior notice to Discloser of such duty to disclose, or (vii) technical feedback from Licensee related to the Services. 10. TERM AND TERMINATION 10.1 Term. This Agreement shall commence as of the Effective Date and shall continue in effect for one (I) year, unless earlier terminated as expressly provided in Sections 1.3. 10.1. or 10.2 of this Agreement (the *Initial Term\"). This Agreement shall automatically renew beyond the Initial Term for successive one (I) year terms (each, a \"Renewal Term\"), unless a Party provides the other with written notice of termination at least one hundred eighty (180) days prior to the expiration of the Initial Term or the then-current Renewal Term. Regardless of the term, Licensee can terminate Agreement with at least one hundred eighty (180) days written notice with no further obligation. 5 Source: VITALIBIS, INC., 8-K, 3/16/2018 10.2 Termination for Breach. Notwithstanding the foregoing, either Party may terminate this Agreement by giving written notice to the other Party if th [...] Agreement and that when the causes of the delay or failure are removed or alleviated, the affected Party shall resume performance of its obligations hereunder. 11.9 Amendments. No amendment or modification of any provision of this Agreement shall be effective unless the same shall be in writing and signed by both Parties. 11.10 Governing Law. This Agreement shall be governed by the laws of the State of California without giving effect to conflict or choice of law principles. The Parties hereto agree that the exclusive jurisdiction and venue for any action under this Agreement shall be the state and federal courts sitting in California, and each of the Parties hereby agrees and submits itself to the exclusive jurisdiction and venue of such courts for such purpose. 11.11 Freedom of Action. This Agreement is non-exclus [...] ounterparts, each of which shall be deemed an original, but all of which taken together shall constitute one and the same instrument. A facsimile or imaged copy of this Agreement, including the facsimile or imaged signatures of the Parties' representatives thereon, shall for all purposes be deemed equivalent to an original. 11.16 Effective Date. The Effective Date of this Agreement shall be the later of the dates shown by the signatures below. IN WITNESS WHEREOF. the Parties have caused this Agreement to be executed below by their respective duly authorized representatives. VITABILIS, INC. VOTOCAST, INC. (\"Votocast\") By: /s/ Markus Frick By: /s/ Steven P. Raack Name: Markus Frick Name: Steven P. Raack Title: Director Title: CEO Date: 3-14-18 Date: 3-7-18 8 Source: VITA\n\nFrage: Verlängert sich dieser Vertrag automatisch, und wenn ja, um welchen Zeitraum? Mit welcher Frist muss man kündigen, um die Verlängerung zu verhindern? Welches Recht gilt?",
+     "reference_answer": "Verlängerung: ja, um Successive 1 year. Kündigungsfrist gegen die Verlängerung: 180 days. Anwendbares Recht: California. (CUAD-Expertenlabel)",
+     "must_contain": "180 Tag;California",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": true,
+     "source": "CUAD v1, VitalibisInc_20180316_8-K_EX-10.2_11100168_EX-10.2_Hosting Agreement.pdf",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Verlängerung: 1 Jahr (erneuernde Laufzeit)  \nKündigungsfrist: 180 Tage vor Ablauf des jeweiligen Terms  \nRecht: kalifornisches Recht (State of California)",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 1-year terms, requires a 180-day notice period to prevent renewal, and is governed by California law."
+         }
+        ],
+        "input_tokens": 832,
+        "output_tokens": 304
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Verlängerung: Ja, automatisch um 1 Jahr  \nKündigungsfrist: 180 Tage  \nRecht: California",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 1-year terms, requires a 180-day notice period to prevent renewal, and is governed by California law."
+         }
+        ],
+        "input_tokens": 838,
+        "output_tokens": 388
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "cr-05",
+     "prompt": "Vertragsauszug:\nDENOTES PLACES WHERE CERTAIN IDENTIFIED INFORMATION HAS BEEN EXCLUDED FROM THE EXHIBIT BECAUSE IT IS BOTH (i) NOT MATERIAL, AND (ii) WOULD LIKELY CAUSE COMPETITIVE HARM TO THE COMPANY IF PUBLICLY DISCLOSED JOINT SUPPLY AND MARKETING AGREEMENT This Joint Supply and Marketing Agreement (hereinafter referred to as the \"JSMA\") shall be effective as of May 1, 2020 \"the Commencement Date\" and is made and entered into this 10t h day of January, 2020 between Bunker One (USA) Inc., with principal offices located at 107 St. Francis Street, Mobile, AL 36602 (\"Bunker One\"), and Vertex Energy Operating, LLC, with principal offices located at 1331 Gemini Suite 250, Houston, TX 77058 (\"Vertex\"). BUNKER ONE and VERTEX [...] eto if mutually agreed. \"Bunker Holding\", a Danish holding company and sole shareholder of Bunker One (USA) Inc.. \"Business Day\" means any day except a Saturday, Sunday, or a Federal Reserve Bank holiday. A Business Day shall open at 8:00a.m. and close at 5:00p.m. Houston, Texas, time. \"JSMA Output\" has the meaning ascribed thereto in Section 2.1. \"Effective Date\" means the date as of which the last signature of a Party is affixed hereto. \"Fiscal Year\" shall mean the period beginning with May 1st in each calendar year and ending on the next succeeding April 30t h. \"Hedge Position Value\" means the then current settlement value of any and all open hedge transactions entered into by Bunker One as determined by Bunker One on a mark-to-market basis in a commercially reasonable manner. \" [...] nd owing on the same day, and/or past due, arising under this Agreement such that the Party owing the greater amount shall make a single payment of the net amount to the other Party. Interest on late payments shall accrue at the Interest Rate from the due date until the date of payment. Source: VERTEX ENERGY INC., 8-K, 1/13/2020 5. Term 5.1. The term of this JSMA shall commence on May 1, 2020 (the \"Commencement Date\") and ends at April 30, 2029 (the \"Term\"), with automatic renewals each for a period of five (5) years (a \"Renewal Term\") unless notice is given pursuant to 5.2. 5.2. This JSMA will be terminated as of the end of the Term or any Renewal Term, by either Party giving written notice of non-renewal to the other Party no less than 120 prior to the applicable expiry date (the \"Termination Period\"). 5.3. If at any time an Event of Default (as defined below) has occurred and is continuing, the Defaulting Party shall have ten (10) days after receipt of written notice from the Non-Defaulting Party speci- fying the default, within which to cure any such default, unless such default is not susceptible of cure within such ten (10) day period in whi [...] igence, gross negligence and/or intentional act or omission on the part of Bunker One in rendering services hereunder, or any breach or failure of observance or performance of any rep- resentation, warranty, covenant or agreement made by Bunker One hereunder. 12.3. This clause shall survive termination of this JSMA. 13. Law and jurisdiction. 13.1. This Agreement shall be governed, interpreted and construed in accordance with the laws of the State of Alabama, without giving effect to its conflict of laws provisions. Any dispute arising out of or in connection with this JSMA, including without limitation any question regarding its existence, validity or termination, that is not resolved in accordance with the provisions set forth below in Section 13.3, shall be submitted to the exclusive jurisdiction of the United States District Court for the Southern Distric\n\nFrage: Verlängert sich dieser Vertrag automatisch, und wenn ja, um welchen Zeitraum? Mit welcher Frist muss man kündigen, um die Verlängerung zu verhindern? Welches Recht gilt?",
+     "reference_answer": "Verlängerung: ja, um successive 5 years. Kündigungsfrist gegen die Verlängerung: 120 days. Anwendbares Recht: Alabama. (CUAD-Expertenlabel)",
+     "must_contain": "120 Tag;Alabama",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": true,
+     "source": "CUAD v1, VertexEnergyInc_20200113_8-K_EX-10.1_11943624_EX-10.1_Marketing Agreement.pdf",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Verlängerung: 5 Jahre  \nKündigungsfrist: 120 Tage  \nRecht: Alabama (USA)",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 5-year periods, requires a 120-day notice to prevent renewal, and is governed by Alabama law."
+         }
+        ],
+        "input_tokens": 1049,
+        "output_tokens": 273
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Verlängerung: 5 Jahre  \nKündigungsfrist: 120 Tage  \nRecht: Alabama",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 5-year periods, requires a 120-day notice to prevent renewal, and is governed by Alabama law."
+         }
+        ],
+        "input_tokens": 1055,
+        "output_tokens": 324
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "cr-06",
+     "prompt": "Vertragsauszug:\nractices, as specified in FDA 21 C.F.R. §820 Quality Systems Regulations (or its successor provisions); and b) ISO 13485 Medical Devices - Quality Management Systems and other sections so designated by the title \"Good Manufacturing Practices\"; and c) as applicable to each respective Product to be manufactured and/or supplied by ESTABLISHMENT. 1.5\"Effective Date\" shall mean December 5, 2014. 1.6\"Facilities\" shall mean ESTABLISHMENT's manufacturing facilities at Coyol Free Zone, B15, Alajuela, 20113, Costa Rica. 1.7\"Lead Time\" shall mean the time period that begins on the day ESTABLISHMENT receives a Purchase Order (defined below) for Product from APOLLO and ends on the day ESTABLISHMENT is required to deliver the Product to APOLLO. [...] ns provided to ESTABLISHMENT by APOLLO. The Specifications shall include all necessary test protocols, packaging and labeling specifications, bills of materials and other documentation required to describe, control, and assure the quality of the manufacture of the Product. 1.13 \"WIP\" shall mean Work In Progress. 2. TERM AND TERMINATION 2.1Term. This Agreement shall commence on the Effective Date and shall be valid for a period of five (5) years with automatic renewal of one year thereafter until terminated -2- by either party with one (1) year written notice prior to the expiration of the initial period or any extension period thereof. 2.2Termination. (a) Either Party may terminate this Agreement (i) for material breach upon one hundred and twenty (120) days written notice specifying the nature of the breach, if such breach has not been substantially cured within the one hundred twenty (120) day period, or (ii) if the other Party shall formally declare bankruptcy, insolvency [...] ies relating to this Agreement may be awarded some or all of its reasonable attorneys' fees and court costs if the Court (in its reasonable discretion) finds that a non- prevailing party has not acted in good faith in the pursuit or defense of a claim hereunder, in addition to any other relief that it may be awarded. 10.8 Governing Law and Venue. Notwithstanding its place of execution or performance, this Agreement shall be governed by and construed in accordance with the laws of the State of Texas, irrespective of its laws regarding choice or conflict of laws. Any dispute arising under or relating to this Agreement shall be submitted for resolution to a state or federal court of competent jurisdiction in Austin, Texas, and the Parties hereby agree to submit to the jurisdiction and venue of such court. 10.9 Assignment. This Agreement is binding upon and inures to the benefit of the Parties to it, and to\n\nFrage: Verlängert sich dieser Vertrag automatisch, und wenn ja, um welchen Zeitraum? Mit welcher Frist muss man kündigen, um die Verlängerung zu verhindern? Welches Recht gilt?",
+     "reference_answer": "Verlängerung: ja, um successive 1 year. Kündigungsfrist gegen die Verlängerung: 1 year. Anwendbares Recht: Texas. (CUAD-Expertenlabel)",
+     "must_contain": "1 Jahr;Texas",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": true,
+     "source": "CUAD v1, Apollo Endosurgery - Manufacturing and Supply Agreement.PDF",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Verlängerung: 1 Jahr  \nKündigungsfrist: 1 Jahr schriftliche Kündigung vor Ablauf der Laufzeit  \nRecht: Texas (USA)",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 1-year periods, requires a 1-year written notice to prevent renewal, and is governed by Texas law."
+         }
+        ],
+        "input_tokens": 780,
+        "output_tokens": 222
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Verlängerung: 1 Jahr  \nKündigungsfrist: 1 Jahr  \nRecht: Texas",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 1-year periods, requires a 1-year notice to prevent renewal, and is governed by Texas law."
+         }
+        ],
+        "input_tokens": 786,
+        "output_tokens": 290
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "cr-07",
+     "prompt": "Vertragsauszug:\nbit A Permitted Subcontractors Exhibit B Business Plan Exhibit C SIGA Press Release Schedule 1 SIGA Patents Schedule 2 SIGA Trademarks Schedule 3 Safety Reporting Requirements Schedule 8.2(b) Encumbrances -iii- Source: SIGA TECHNOLOGIES INC, 8-K, 6/3/2019 PROMOTION AGREEMENT This PROMOTION AGREEMENT (this \"Agreement\") is entered into as of May 31, 2019 (the \"Effective Date\") by and between SIGA TECHNOLOGIES, INC., a Delaware corporation having an address at 31 East 62nd Street, New York, NY 10065 (\"SIGA\"), and MERIDIAN MEDICAL TECHNOLOGIES, INC., a Pfizer company, and Delaware corporation having an address at 6350 Stevens Forest Road, Suite #301, Columbia, MD 21046 (\"MMT\"). SIGA and MMT are some [...] of the disclosing Party and the permitted use thereof by the receiving Party for purposes of its performance hereunder will not be deemed a license or other right of the receiving Party to use any such Confidential Information for any other purpose. 34 Source: SIGA TECHNOLOGIES INC, 8-K, 6/3/2019 ARTICLE 11 TERM AND TERMINATION 11.1 Term. This Agreement becomes effective on the Effective Date and, unless earlier terminated as provided in this ARTICLE 11, shall continue until the five (5) year anniversary of the Effective Date (the \"Initial Term\"). This Agreement shall be automatically renewed for successive three (3) year terms thereafter (each a \"Renewal Term\" and together with the Initial Term, the \"Term\") until and unless (i) either Party provides the other Party written notice of non-renewal no later than ninety (90) days prior the end of the Initial Term or any Renewal Term or (ii) earlier terminated as provided in this ARTICLE 11. 11.2 Termination for Cause. (a) This Agreement may be terminated by either Party on country-by-country basis, or in its entirety, upon [***] days prior written notice at any time during the Term by giving written notice to the other Party in the event that such other Party has committed a material breach of its obligations under this Agreement wit [...] y, either Party may immediately seek preliminary, temporary or permanent injunctive and other equitable relief in any court of competent jurisdiction to (i) prevent or curtail any actual or threatened breach of this Agreement that is reasonably likely to cause it irreparable harm or (ii) enforce its rights under this Agreement. 12.2 Governing Law. This Agreement and all disputes arising out of or related to this Agreement or any breach hereof are governed by and construed under the Laws of the State of New York, without giving effect to any choice of law principles that would require the application of the Laws of a different state. 12.3 Jurisdiction. Each Party to this Agreement hereby (a) irrevocably submits to the exclusive jurisdiction of the state courts of the State of New York or the United States District Court for the Southern District of New York for the purpose of any and all actions, suits or proceedings arising in whole or in part out of, related to, based upon o\n\nFrage: Verlängert sich dieser Vertrag automatisch, und wenn ja, um welchen Zeitraum? Mit welcher Frist muss man kündigen, um die Verlängerung zu verhindern? Welches Recht gilt?",
+     "reference_answer": "Verlängerung: ja, um successive 3 years. Kündigungsfrist gegen die Verlängerung: 90 days. Anwendbares Recht: New York. (CUAD-Expertenlabel)",
+     "must_contain": "90 Tag;New York",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": true,
+     "source": "CUAD v1, SigaTechnologiesInc_20190603_8-K_EX-10.1_11695818_EX-10.1_Promotion Agreement.pdf",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Verlängerung: 3 Jahre  \nKündigungsfrist: 90 Tage  \nRecht: New York (USA)",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 3-year terms, requires a 90-day notice to prevent renewal, and is governed by New York law."
+         }
+        ],
+        "input_tokens": 877,
+        "output_tokens": 146
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Verlängerung: 3 Jahre  \nKündigungsfrist: 90 Tage  \nRecht: New York",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 3-year terms, requires a 90-day notice to prevent renewal, and is governed by New York law."
+         }
+        ],
+        "input_tokens": 883,
+        "output_tokens": 310
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "cr-08",
+     "prompt": "Vertragsauszug:\ninformation contained in this document, marked by brackets, has been omitted and filed separately with the Securities and Exchange Commission pursuant to Rule 24b-2 of the Securities Exchange Act of 1934, as amended. EXECUTION VERSION STRATEGIC ALLIANCE AGREEMENT THIS STRATEGIC ALLIANCE AGREEMENT (\"Agreement\") is made and entered into as of November 6, 2016 (the \"Effective Date\") by and between Dialog Semiconductor (UK) Ltd., a corporation organized under the laws of England and Wales, having its principal office at 100 Longwater Avenue, Green Park, Reading, RG2 6GP, United Kingdom (\"DIALOG\") and Energous Corporation, a Delaware corporation, having its principal office at 3590 North First Street, Sui [...] al of a government, political party or instrumentality to assist it in obtaining or retaining business, including the U.S. Foreign Corrupt Practices Act or any comparable legislation in another country. * Confidential Treatment Requested Page 18 15. TERM AND TERMINATION. 15.1 Term. This Agreement is effective on the Effective Date. Unless earlier terminated as provided herein, this Agreement continues in effect for an initial term of seven (7) years (\"Initial Term\") and will automatically renew for one or more annual periods after the Initial Term (each a \"Renewal Term\") unless either party gives notice of non-renewal at least one hundred eighty (180) days prior to the beginning of any Renewal Term. 15.2 Termination. (a) Mutual Termination Rights. Either party may, in addition to any other remedies available to it under this Agreement or at law or in equity, terminate this Agreement (or, in the event this Agreement has been previously terminated, the Wind Down Period, if any) immediately upon the issuance of written notice to the other pa [...] portunities or (z) any employee that was terminated without cause by the other party. ENERGOUS and DIALOG acknowledge and agree that the covenants in this Section 18 are reasonable and necessary to protect each of their trade secrets, Confidential Information and stable workforces. 19. CHOICE OF LAW AND DISPUTE RESOLUTION. 19.1 Applicable Law. This Agreement will be governed by and construed in accordance with the laws of the State of California, exclusive of conflict of laws principles. 19.2 Dispute Resolution; Jurisdiction. Any dispute or claim arising out of or relating to this Agreement (including any matters regarding its existence, scope, validity, breach or termination, or any non-contractual obligations arising out of or related to it) that is not able to be resolved through negotiations will be submitted to arbitration [...] tly than once per calendar year), [Manufacturing Subcontractor] will provide Energous with the accumulated wafer volumes ordered (and shipped) to the Third Party under this Letter of Authorization. By signing this Letter of Authorization, the Third Party authorizes [Manufacturing Subcontractor] to report to Energous accordingly. 8. Governing Law This Letter of Authorization will be governed by and construed in accordance with the laws of California, excluding its conflict of laws provisions, and be subject to the non-exclusive jurisdiction of the California courts. Very truly yours, Energous Incorporated Name: Title: Date: Agreed by Dialog Semiconductor (UK) Ltd Name: Title: Date: This Letter of Authorization is subject to the approval of the Manufacturing Subcontractors. Page 29 EXHIBIT D LICENSED MARKS DIALOG LICENSED\n\nFrage: Verlängert sich dieser Vertrag automatisch, und wenn ja, um welchen Zeitraum? Mit welcher Frist muss man kündigen, um die Verlängerung zu verhindern? Welches Recht gilt?",
+     "reference_answer": "Verlängerung: ja, um successive 1 year. Kündigungsfrist gegen die Verlängerung: 180 days. Anwendbares Recht: California. (CUAD-Expertenlabel)",
+     "must_contain": "180 Tag;California",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": true,
+     "source": "CUAD v1, ENERGOUSCORP_03_16_2017-EX-10.24-STRATEGIC ALLIANCE AGREEMENT.PDF",
+     "primary": {
+      "verdict": "fail",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "fail",
+        "answer": "Verlängerung: 1 Jahr  \nKündigungsfrist: 180 Tage  \nRecht: Kalifornien (USA)",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "fail",
+          "detail": "missing: California"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 1-year periods, requires a 180-day notice to prevent renewal, and is governed by California law."
+         }
+        ],
+        "input_tokens": 922,
+        "output_tokens": 287
+       },
+       {
+        "repeat": 1,
+        "verdict": "pass",
+        "answer": "Verlängerung: 1 Jahr (jährliche Verlängerung)  \nKündigungsfrist: 180 Tage  \nRecht: Kalifornisches Recht (State of California)",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 1-year periods, requires a 180-day notice to prevent renewal, and is governed by California law."
+         }
+        ],
+        "input_tokens": 922,
+        "output_tokens": 280
+       },
+       {
+        "repeat": 2,
+        "verdict": "fail",
+        "answer": "Verlängerung: 1 Jahr  \nKündigungsfrist: 180 Tage  \nRecht: Kalifornien (USA)",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "fail",
+          "detail": "missing: California"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 1-year periods, requires a 180-day notice to prevent renewal, and is governed by California law."
+         }
+        ],
+        "input_tokens": 922,
+        "output_tokens": 257
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Verlängerung: Ja, 1 Jahr  \nKündigungsfrist: 180 Tage  \nRecht: California",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 1-year periods, requires a 180-day notice to prevent renewal, and is governed by California law."
+         }
+        ],
+        "input_tokens": 928,
+        "output_tokens": 224
+       },
+       {
+        "repeat": 1,
+        "verdict": "pass",
+        "answer": "Verlängerung: 1 Jahr  \nKündigungsfrist: 180 Tage  \nRecht: California",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 1-year periods, requires a 180-day notice to prevent renewal, and is governed by California law."
+         }
+        ],
+        "input_tokens": 928,
+        "output_tokens": 237
+       },
+       {
+        "repeat": 2,
+        "verdict": "pass",
+        "answer": "Verlängerung: jährlich (1 Jahr)  \nKündigungsfrist: 180 Tage  \nRecht: California",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 1-year periods, requires a 180-day notice to prevent renewal, and is governed by California law."
+         }
+        ],
+        "input_tokens": 928,
+        "output_tokens": 352
+       }
+      ]
+     },
+     "flaky": true
+    },
+    {
+     "id": "cr-09",
+     "prompt": "Vertragsauszug:\nExhibit 10.9 TURN - KEY MANUFACTURING AGREEMENT This Turn - Key Manufacturing Agreement (the \"Agreement\") is effective as of the 1.4.2011 (the \"Effective Date\") by and between: INVASIX LTD., with a principal place of business at Tavor Building, Shaar Yokneam, POB 533, Yokneam 20692, Israel. Hereinafter referred to as \"Customer\" And FLEXTRONICS ISRAEL LTD. with a principal place of business at Industrial Zone Migdal Haemek 23108 P.O.B. 867, Israel. Hereinafter referred to as \"Contrac [...] e terms and conditions and appendices herein shall govern all services performed by Contractor pertaining to the subject matter. 1.2 It is the intent of the parties that this Agreement and its appendices represent the entire agreement and prevail over the terms and conditions of any purchase order, acknowledgment form or order instruction. 2. Term This Agreement shall commence on the Effective Date and shall continue for an initial term of year as of the Effective Date. This Agreement shall automatically be renewed for successive one (1) year increments unless either party request in writing, at least ninety (90) days prior to the anniversary date, that this Agreement not to be renewed. 3. Scope Of Work Contractor will, pursuant to the written specifications given by Customer and pre approved by Contractor (\"Specifications\"), perform manufacturing services on behalf of Customer. These manufacturing services shall include, but not be limited to, labor, materials, testing, packaging and delivery to Customer, all subject to the term [...] term of this Agreement act as, and shall represent itself to be, an independent contractor. Neither Party shall have any right or authority to assume or create any obligations or to make any representations or warranties on behalf of the other parry whether express or implied, or to bind the other party in a respect whatsoever. 22.4 Governing Law. The construction, interpretation and performance of this Agreement and all transactions under it shall be governed by the law of the State of Israel, without giving effect to choice of law rules, and both Parties consent to jurisdiction by the courts of the City of Haifa. 22.5 Choice of Language. The original of this Agreement has been written in English. Any notices provided by any party as required by this Agreement shall be written in the English language. 22.6 Notifications. Any and all notices and other communications whatsoever under this Agreement shall be in writing, sent by registered mail or by, email or\n\nFrage: Verlängert sich dieser Vertrag automatisch, und wenn ja, um welchen Zeitraum? Mit welcher Frist muss man kündigen, um die Verlängerung zu verhindern? Welches Recht gilt?",
+     "reference_answer": "Verlängerung: ja, um successive 1 year. Kündigungsfrist gegen die Verlängerung: 90 days. Anwendbares Recht: Israel. (CUAD-Expertenlabel)",
+     "must_contain": "90 Tag;Israel",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": true,
+     "source": "CUAD v1, InmodeLtd_20190729_F-1A_EX-10.9_11743243_EX-10.9_Manufacturing Agreement.pdf",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Verlängerung: 1 Jahr  \nKündigungsfrist: 90 Tage  \nRecht: Staat Israel",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 1-year periods, requires a 90-day notice to prevent renewal, and is governed by the law of the State of Israel."
+         }
+        ],
+        "input_tokens": 727,
+        "output_tokens": 293
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Verlängerung: 1 Jahr  \nKündigungsfrist: 90 Tage  \nRecht: Israel",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 1-year periods, requires a 90-day notice to prevent renewal, and is governed by Israeli law."
+         }
+        ],
+        "input_tokens": 733,
+        "output_tokens": 305
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "cr-10",
+     "prompt": "Vertragsauszug:\n1 EXHIBIT 10.4 LICENSING AND WEB SITE HOSTING AGREEMENT This Agreement is entered into on February 26, 1999, (the \"Effective Date\") by and between Mortgage Logic.com, Inc. (\"Client\"), with an address at Two Venture Plaza, 2 Venture, Irvine, California 92618 and TrueLink, Inc. (\"TrueLink\"), with an address at 3026 South Higuera, San Luis Obispo, California 93401. WHEREAS, TrueLink is in the business of (i) developing and licensing interface softwar [...] LINK'S LIABILITY FOR ANY MATTER ARISING UNDER OR RELATED TO SECTION 3, 4, 7 AND 11 THIS AGREEMENT (OTHER THAN DUE TO A BREACH RESULTING FROM TRUELINK'S GROSS NEGLIGENCE OR WILLFUL MISCONDUCT) EXCEED THE TOTAL COMPENSATION PAID FOR HOSTING AND SUPPORT SERVICES OVER THE IMMEDIATELY PRECEDING 12 MONTHS PERIOD. 13. TERM OF AGREEMENT. This Agreement will take effect on the Effective Date and remain in effect for a period of 1 year; provided, that Sections 2 and 3 level shall terminate promptly upon (a) any action or omission by Client or any of its customers which constitutes a breach of or default by TrueLink under any System Agreement or Credit Repository Agreement, which breach or default has either not been cured or cannot be cured within the applicable cure period and the consequences of which is that TrueLink will lose material rights it had pursuant to said Agreements or (b) any violations or breach by Client of Sections 8a - 8c. This Agreement shall renew automatically thereafter for successive one year periods until terminated pursuant to Section 12 herein or unless either Client or TrueLink deliver to the other written notice of intent not to renew no later than thirty (30) days prior to the end of said year. If Client decides to discontinue its Hosting Service, Client is responsible for arranging for a new name server within 30 days. In case of discontinued Service, Client shall retain full ownership of all domains associated with Client and Client Content. If Client decides to discontinue Hosting Service, Client is responsible for arranging for a new [...] f the Parties relating to the rights granted and obligations assumed herein. Any oral representations or modifications concerning this instrument shall be of no force or effect unless contained in a subsequent written modification signed by the party to be charged. -9- 10 26. APPLICABLE LAW. This Agreement shall be governed, construed and interpreted in accordance with the laws of the State of California (without respect to principles of conflicts of law). 27. VENUE. Any and all disputes between the parties that cannot be settled by mutual agreement shall be resolved solely and exclusively in the state or federal courts located within San Luis Obispo County, California, and each party consents to the jurisdiction of such courts and irrevocably waives any objections thereto, includi\n\nFrage: Verlängert sich dieser Vertrag automatisch, und wenn ja, um welchen Zeitraum? Mit welcher Frist muss man kündigen, um die Verlängerung zu verhindern? Welches Recht gilt?",
+     "reference_answer": "Verlängerung: ja, um successive 1 year. Kündigungsfrist gegen die Verlängerung: 30 days. Anwendbares Recht: California. (CUAD-Expertenlabel)",
+     "must_contain": "30 Tag;California",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": true,
+     "source": "CUAD v1, BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT.PDF",
+     "primary": {
+      "verdict": "fail",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "fail",
+        "answer": "Verlängerung: 1 Jahr  \nKündigungsfrist: 30 Tage  \nRecht: Kalifornien",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "fail",
+          "detail": "missing: California"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 1-year periods, requires a 30-day notice to prevent renewal, and is governed by California law."
+         }
+        ],
+        "input_tokens": 809,
+        "output_tokens": 271
+       },
+       {
+        "repeat": 1,
+        "verdict": "fail",
+        "answer": "Verlängerung: 1 Jahr  \nKündigungsfrist: 30 Tage  \nRecht: Kalifornien (USA)",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "fail",
+          "detail": "missing: California"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 1-year periods, requires a 30-day notice to prevent renewal, and is governed by California law."
+         }
+        ],
+        "input_tokens": 809,
+        "output_tokens": 273
+       },
+       {
+        "repeat": 2,
+        "verdict": "fail",
+        "answer": "Verlängerung: 1 Jahr  \nKündigungsfrist: 30 Tage  \nRecht: Kalifornien (USA)",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "fail",
+          "detail": "missing: California"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 1-year periods, requires a 30-day notice to prevent renewal, and is governed by California law."
+         }
+        ],
+        "input_tokens": 809,
+        "output_tokens": 264
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Verlängerung: 1 Jahr  \nKündigungsfrist: 30 Tage  \nRecht: California",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 1-year periods, requires a 30-day notice to prevent renewal, and is governed by California law."
+         }
+        ],
+        "input_tokens": 815,
+        "output_tokens": 231
+       },
+       {
+        "repeat": 1,
+        "verdict": "fail",
+        "answer": "Verlängerung: 1 Jahr  \nKündigungsfrist: 30 Tage  \nRecht: Staat Kalifornien",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "fail",
+          "detail": "missing: California"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 1-year periods, requires a 30-day notice to prevent renewal, and is governed by California law."
+         }
+        ],
+        "input_tokens": 815,
+        "output_tokens": 374
+       },
+       {
+        "repeat": 2,
+        "verdict": "pass",
+        "answer": "Verlängerung: 1 Jahr  \nKündigungsfrist: 30 Tage  \nRecht: California",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 1-year periods, requires a 30-day notice to prevent renewal, and is governed by California law."
+         }
+        ],
+        "input_tokens": 815,
+        "output_tokens": 233
+       }
+      ]
+     },
+     "flaky": true
+    },
+    {
+     "id": "cr-11",
+     "prompt": "Vertragsauszug:\nCONTENT LICENSE AGREEMENT THIS AGREEMENT is made as of this 2nd day of June, 2008 by and among Digicorp, Inc., a corporation organized under the laws of the State of Delaware, United States of America with offices at 4143 Glencoe Avenue, Unit B, Marina Del Rey, California 90291, U.S.A. (\"COMPANY\") and New China Media LLC, a Florida limited liability company (a/k/a New China Media Limited) with offices at 400 Alton Road, Penthou [...] rants to the other a non-exclusive, limited royalty-free license to use its trademarks, service marks or trade names only as specifically described in this Agreement. All such use shall be in accordance with each party's reasonable policies regarding advertising and trademark usage as established from time to time. 8. TERM A. This Agreement and the provisions hereof, except as otherwise provided, shall be in full force and effect commencing on the date of execution by both Parties and shall extend for an initial term of two (2) years. This Agreement shall be automatically renewed for additional extended terms each of two (2) years duration unless either party notifies the other in writing of its intention not to renew the Agreement, such notification to be provided at least ninety (90) days prior to the expiration of the then in-effect term. The initial two (2) year term as it might be extended herein is referred to herein as the \"Term.\" B. Notwithstanding anything in the foregoing paragraph to the contrary, with respect to each item of Current Content or Future Content the Term during which COMPANY may use and exploit same shall commence on the date hereof and continue for tha [...] , in the manner set forth above, within three (3) business days thereafter. Any party hereto may from time to time by notice in writing served as set forth above designate a different address or a different or additional Person to which all such notices or communications thereafter are to be given. 15. GOVERNING LAW AND VENUE This Agreement is to be governed by and construed in accordance with the Laws of the State of California applicable to contracts made and to be performed wholly within such State, and without regard to the conflicts of laws principles thereof. Any suit brought hereon, whether in contract, tort, equity or otherwise, shall be brought in the state or federal courts sitting in Los Angeles County, California, the parties hereto hereby waiving any claim or defense that such forum is not convenient or proper. Each party hereby agrees that any such court shall have in personam jurisdiction over\n\nFrage: Verlängert sich dieser Vertrag automatisch, und wenn ja, um welchen Zeitraum? Mit welcher Frist muss man kündigen, um die Verlängerung zu verhindern? Welches Recht gilt?",
+     "reference_answer": "Verlängerung: ja, um successive 2 years. Kündigungsfrist gegen die Verlängerung: 90 days. Anwendbares Recht: California. (CUAD-Expertenlabel)",
+     "must_contain": "90 Tag;California",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": true,
+     "source": "CUAD v1, MidwestEnergyEmissionsCorp_20080604_8-K_EX-10.2_3093976_EX-10.2_Content License Agreement.pdf",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Verlängerung: 2 Jahre  \nKündigungsfrist: 90 Tage  \nRecht: Kalifornisches Recht (Gesetze des Bundesstaates California)",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 2-year terms, requires a 90-day notice to prevent renewal, and is governed by California law."
+         }
+        ],
+        "input_tokens": 726,
+        "output_tokens": 243
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Verlängerung: 2 Jahre  \nKündigungsfrist: 90 Tage  \nRecht: California",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 2-year terms, requires a 90-day notice to prevent renewal, and is governed by California law."
+         }
+        ],
+        "input_tokens": 732,
+        "output_tokens": 201
+       }
+      ]
+     },
+     "flaky": false
+    },
+    {
+     "id": "cr-12",
+     "prompt": "Vertragsauszug:\nExhibit 10.12 EXCLUSIVE DISTRIBUTOR AGREEMENT THIS EXCLUSIVE DISTRIBUTOR AGREEMENT (this \"Agreement\") is made and entered into as of the 12th day of November, 2019 (the \"Effective Date\"), by and among WATER NOW, INC., a Texas corporation (\"Water Now\"), Hydraspin USA, Inc., a Texas corporation and a subsidiary of Water Now (the \"Subsidiary,\" and collectively with Water Now, \"Hydraspin\") and BESTEV MANAGEMENT, LLC, a Texas limited liability company (\"Distributor\"). Hydraspin and Distributor are sometimes herei [...] ent that may cause irreparable harm to a party and as such each Party is entitled to injunctive relief to enforce this Agreement without the need to post bond and that such relief shall be, in addition to, and not in lieu of, any monetary damages or other legal or equitable remedies that may be available. ARTICLE X. TERM AND TERMINATION 10.1 Term. The initial term of this Agreement shall commence on the Effective Date and end on the five (5) year anniversary of the Effective Date (the \"Initial Term\"), unless sooner terminated pursuant to the terms hereof. Upon expiration of the Initial Term of this Agreement, this Agreement will automatically renew for additional, successive five (5) year periods unless either Party provides the other Party written notice of its desire to terminate at least one hundred twenty (120) days prior to the end of the Initial Term or any renewal. 10.2 Termination. This Agreement may be terminated as follows: (a) In the event that the Parties mutually determine that the arrangements contemplated by this Agreement are no longer in the best interests of the Parties or the Parties are not otherwise compatible, the Parties may at any time, by mutual written agreement, terminate this Agreement. [...] rties and their respective successors and permitted assigns. 11.7 Exhibits. The Exhibits attached hereto or referred to herein are incorporated herein and made a part hereof for all purposes. As used herein, the expression \"this Agreement\" means this document and such Exhibits. 12 Source: WATER NOW, INC., 10-Q, 11/20/2019 11.8 Governing Law. THIS AGREEMENT, AND THE RIGHTS AND OBLIGATIONS OF THE PARTIES, SHALL BE GOVERNED BY AND CONSTRUED AND ENFORCED IN ACCORDANCE WITH THE SUBSTANTIVE LAWS OF THE STATE OF TEXAS, U.S.A. WITHOUT REGARD TO ITS PRINCIPLES OF CONFLICTS OF LAWS. 11.9 Arbitration. The Parties shall use their respective best efforts to settle amicably any disputes, differences or controversies arising between the Parties out of or in connection with or in respect of this Agreement. However, if not so settled, then the same shall be submitted to arbitration and, to the fullest extent permitted by law, be sol\n\nFrage: Verlängert sich dieser Vertrag automatisch, und wenn ja, um welchen Zeitraum? Mit welcher Frist muss man kündigen, um die Verlängerung zu verhindern? Welches Recht gilt?",
+     "reference_answer": "Verlängerung: ja, um successive 5 year. Kündigungsfrist gegen die Verlängerung: 120 days. Anwendbares Recht: Texas. (CUAD-Expertenlabel)",
+     "must_contain": "120 Tag;Texas",
+     "must_not_contain": "",
+     "expected_tools": "",
+     "critical": true,
+     "source": "CUAD v1, WaterNowInc_20191120_10-Q_EX-10.12_11900227_EX-10.12_Distributor Agreement.pdf",
+     "primary": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Verlängerung: 5 Jahre  \nKündigungsfrist: 120 Tage  \nRecht: Texas, USA",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 5-year periods, requires a 120-day notice to prevent renewal, and is governed by Texas law."
+         }
+        ],
+        "input_tokens": 798,
+        "output_tokens": 221
+       }
+      ]
+     },
+     "fallback": {
+      "verdict": "pass",
+      "attempts": [
+       {
+        "repeat": 0,
+        "verdict": "pass",
+        "answer": "Verlängerung: 5 Jahre  \nKündigungsfrist: 120 Tage  \nRecht: Texas",
+        "checks": [
+         {
+          "check": "keyword",
+          "verdict": "pass",
+          "detail": "all terms found"
+         },
+         {
+          "check": "judge",
+          "verdict": "pass",
+          "score": 100,
+          "detail": "The agent's answer correctly states that the contract automatically renews for successive 5-year periods, requires a 120-day notice to prevent renewal, and is governed by Texas law."
+         }
+        ],
+        "input_tokens": 804,
+        "output_tokens": 365
+       }
+      ]
+     },
+     "flaky": false
+    }
+   ],
+   "tokens": {
+    "primary": {
+     "input_per_case": 801.5833333333334,
+     "output_per_case": 254.41666666666666
+    },
+    "fallback": {
+     "input_per_case": 807.5833333333334,
+     "output_per_case": 286.3333333333333
+    }
+   },
+   "cost_per_1000": {
+    "primary": 0.4713666666666667,
+    "fallback": 0.24741666666666667
+   },
+   "seconds": 43.1
+  }
+ ],
+ "neurons_used": 6034.8
+}

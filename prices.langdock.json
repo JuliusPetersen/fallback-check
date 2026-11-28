@@ -1,0 +1,11 @@
+{
+  "_currency": "EUR",
+  "_source": "langdock.com/models, read 28 Nov 2026. Keys must match the model ids your workspace's /v1/models returns.",
+  "gpt-6.2-sol": [2.01, 10.03],
+  "gpt-6-sol": [2.01, 10.03],
+  "gpt-6-luna": [0.10, 0.50],
+  "claude-sonnet-5-5": [2.01, 10.03],
+  "claude-haiku-5-5": [0.10, 0.50],
+  "gemini-4-carbon": [2.01, 10.03],
+  "mistral-large-3": [0.46, 1.37]
+}

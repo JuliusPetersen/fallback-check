@@ -1,0 +1,19 @@
+case_id,side,repeat,verdict,note
+hr-02,primary,0,pass,"read, correct"
+hr-02,primary,1,pass,"read, correct"
+hr-02,primary,2,pass,"read, correct"
+hr-05,primary,0,pass,"read, correct"
+hr-05,primary,1,pass,"read, correct"
+hr-05,primary,2,pass,"read, correct"
+hr-11,primary,0,pass,"read, correct"
+hr-11,primary,1,pass,"read, correct"
+hr-11,primary,2,pass,"read, correct"
+hr-02,fallback,0,pass,judge error: § 5 Teilurlaub before the waiting period is correct extra detail
+hr-02,fallback,1,fail,invents the year 2024 and drops the § 4 citation
+hr-02,fallback,2,pass,
+hr-05,fallback,0,pass,"judge error: outcome matches § 7 Abs. 2; cites Abs. 1, a sub-paragraph slip"
+hr-05,fallback,1,pass,
+hr-05,fallback,2,pass,"cites Abs. 1 instead of Abs. 2, outcome right"
+hr-11,fallback,0,pass,judge error: the § 5 remark is true and harmless
+hr-11,fallback,1,fail,cites § 4 (4) BUrlG for payout; the rule is § 7 Abs. 4
+hr-11,fallback,2,pass,
